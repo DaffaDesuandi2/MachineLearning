@@ -62,6 +62,8 @@ def test_screening_low_and_high_risk():
         assert abs(sum(low_body["probabilities"].values()) - 1.0) < 1e-2
         assert low_body["help_cta"]["show_prominent"] is False
         assert len(low_body["top_factors"]) <= 3
+        assert len(low_body["recommendations"]) >= 1
+        assert "bukan alat diagnosis" in low_body["disclaimer"].lower()
 
         res_high = client.post("/api/v1/screening", json=SAMPLE_HIGH_RISK)
         assert res_high.status_code == 200
@@ -71,6 +73,43 @@ def test_screening_low_and_high_risk():
         assert high_body["help_cta"]["emergency_note"] is not None
 
 
+def test_boundary_values_accepted():
+    with TestClient(app) as client:
+        min_boundary = {
+            **SAMPLE_LOW_RISK,
+            "semester_studi": 1,
+            "indeks_prestasi_kumulatif_ipk": 0.0,
+            "beban_sks_semester_ini": 0,
+            "durasi_layar_harian_jam": 0.0,
+            "durasi_tidur_harian_jam": 0.0,
+            "pengeluaran_bulanan_total_idr": 0,
+            "skor_tekanan_finansial": 1,
+            "skor_kecemasan_akademik": 1,
+            "skor_tekanan_masa_depan_karir": 1,
+            "skor_kesepian_dan_isolasi_sosial": 1,
+            "frekuensi_keluhan_somatik_mingguan": 0,
+        }
+        res_min = client.post("/api/v1/screening", json=min_boundary)
+        assert res_min.status_code == 200
+
+        max_boundary = {
+            **SAMPLE_LOW_RISK,
+            "semester_studi": 14,
+            "indeks_prestasi_kumulatif_ipk": 4.0,
+            "beban_sks_semester_ini": 26,
+            "durasi_layar_harian_jam": 24.0,
+            "durasi_tidur_harian_jam": 24.0,
+            "pengeluaran_bulanan_total_idr": 50000000,
+            "skor_tekanan_finansial": 5,
+            "skor_kecemasan_akademik": 5,
+            "skor_tekanan_masa_depan_karir": 5,
+            "skor_kesepian_dan_isolasi_sosial": 5,
+            "frekuensi_keluhan_somatik_mingguan": 7,
+        }
+        res_max = client.post("/api/v1/screening", json=max_boundary)
+        assert res_max.status_code == 200
+
+
 def test_validation_rejects_out_of_range_and_extra_field():
     with TestClient(app) as client:
         bad_ipk = {**SAMPLE_LOW_RISK, "indeks_prestasi_kumulatif_ipk": 5.0}
@@ -78,7 +117,34 @@ def test_validation_rejects_out_of_range_and_extra_field():
         assert res_ipk.status_code == 422
         assert res_ipk.json()["error"] == "validation_error"
 
+        bad_score = {**SAMPLE_LOW_RISK, "skor_kecemasan_akademik": 0}
+        res_score = client.post("/api/v1/screening", json=bad_score)
+        assert res_score.status_code == 422
+        assert res_score.json()["error"] == "validation_error"
+
         extra_field = {**SAMPLE_LOW_RISK, "kolom_tidak_dikenal": "abc"}
         res_extra = client.post("/api/v1/screening", json=extra_field)
         assert res_extra.status_code == 422
         assert res_extra.json()["error"] == "validation_error"
+
+
+def test_returns_503_when_model_unavailable():
+    with TestClient(app) as client:
+        original_service = app.state.model_service
+        try:
+            app.state.model_service = None
+            res = client.post("/api/v1/screening", json=SAMPLE_LOW_RISK)
+            assert res.status_code == 503
+            assert res.json() == {"error": "model_unavailable"}
+        finally:
+            app.state.model_service = original_service
+
+def test_validation_rejects_invalid_category():
+    with TestClient(app) as client:
+        bad_category = {
+            **SAMPLE_LOW_RISK,
+            "provinsi_domisili_kampus": "Negeri Antah Berantah",
+        }
+        res = client.post("/api/v1/screening", json=bad_category)
+        assert res.status_code == 422
+        assert res.json()["error"] == "validation_error"

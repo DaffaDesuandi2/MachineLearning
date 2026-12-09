@@ -1,5 +1,13 @@
-from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, Dict, List, Literal, Optional, Set
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from .config import DEFAULT_FEATURE_SPECS
+
+_ALLOWED_CATEGORIES: Dict[str, Set[str]] = {
+    spec["name"]: set(spec.get("values", []))
+    for spec in DEFAULT_FEATURE_SPECS
+    if spec.get("type") == "categorical" and spec.get("values")
+}
 
 
 class ScreeningInput(BaseModel):
@@ -22,6 +30,16 @@ class ScreeningInput(BaseModel):
     skor_tekanan_masa_depan_karir: int = Field(..., ge=1, le=5)
     skor_kesepian_dan_isolasi_sosial: int = Field(..., ge=1, le=5)
     frekuensi_keluhan_somatik_mingguan: int = Field(..., ge=0, le=7)
+
+    @model_validator(mode="after")
+    def validate_categorical_values(self) -> "ScreeningInput":
+        for field_name, allowed in _ALLOWED_CATEGORIES.items():
+            val = getattr(self, field_name)
+            if val not in allowed:
+                raise ValueError(
+                    f"Nilai '{val}' tidak valid untuk kolom '{field_name}'."
+                )
+        return self
 
 
 class FactorItem(BaseModel):
