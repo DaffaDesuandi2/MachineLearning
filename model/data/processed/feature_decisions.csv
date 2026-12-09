@@ -1,0 +1,30 @@
+column,decision,reason
+responden_id,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.
+jenjang_dan_rumpun_studi,DEFAULT,Input konteks sebelum prediksi.
+status_perguruan_tinggi,DEFAULT,Input konteks sebelum prediksi.
+provinsi_domisili_kampus,EXPERIMENT_ONLY,Minimasi data lokasi; potensi bias.
+semester_studi,DEFAULT,Input konteks sebelum prediksi.
+golongan_ukt,DEFAULT,Input konteks sebelum prediksi.
+indeks_prestasi_kumulatif_ipk,DEFAULT,Input konteks sebelum prediksi.
+beban_sks_semester_ini,DEFAULT,Input konteks sebelum prediksi.
+durasi_layar_harian_jam,DEFAULT,Input konteks sebelum prediksi.
+durasi_tidur_harian_jam,DEFAULT,Input konteks sebelum prediksi.
+kondisi_tempat_tinggal,DEFAULT,Input konteks sebelum prediksi.
+pengeluaran_bulanan_total_idr,DEFAULT,Input konteks sebelum prediksi.
+aktivitas_pekerjaan_sampingan,DEFAULT,Input konteks sebelum prediksi.
+skor_tekanan_finansial,CONDITIONAL,Definisi skala dan asal label perlu verifikasi.
+skor_kecemasan_akademik,CONDITIONAL,Definisi skala dan asal label perlu verifikasi.
+skor_tekanan_masa_depan_karir,CONDITIONAL,Definisi skala dan asal label perlu verifikasi.
+skor_kesepian_dan_isolasi_sosial,CONDITIONAL,Definisi skala dan asal label perlu verifikasi.
+frekuensi_keluhan_somatik_mingguan,CONDITIONAL,Definisi skala dan asal label perlu verifikasi.
+akses_layanan_konseling,EXPERIMENT_ONLY,Sensitif; waktu pengukuran belum jelas.
+teks_refleksi_kondisi_mental,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.
+panjang_karakter_refleksi,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.
+jumlah_kata_refleksi,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.
+timestamp_survei,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.
+indeks_beban_stres_kumulatif,HOLD,Rumus dan asal label belum jelas.
+skor_resiliensi_psikologis,HOLD,Rumus dan asal label belum jelas.
+kategori_keparahan_depresi_kecemasan,TARGET,Empat kelas ordinal.
+rasio_defisit_tidur_terhadap_layar,OPTIONAL_ENGINEERING,Bisa dihitung dari input mentah.
+penalaran_psikologis_cot,DROP,Memuat label aktual.
+posterior_confidence,DROP,ID/waktu/teks/turunan teks atau keluaran pelabelan.

@@ -1,0 +1,11 @@
+check,status
+Dataset dan split manifest cocok,PASS
+Train/test ID tidak overlap,PASS
+Seluruh ID dataset tercakup,PASS
+Urutan X dan y konsisten,PASS
+Tidak ada duplikat profil dalam train,PASS
+Train/validation setiap fold tidak overlap,PASS
+Test ID tidak masuk CV,PASS
+Setiap kelas tersedia dan terstratifikasi,PASS
+Tiap ID training menjadi validation tepat sekali,PASS
+CV reload identik dan split awal tidak berubah,PASS
