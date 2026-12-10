@@ -32,3 +32,11 @@ build/
 Thumbs.db
 
 .ipynb_checkpoints/
+
+# ML pipeline (ml/)
+.ref/
+ml/data/raw/*.csv
+ml/model_artifacts/*.joblib
+ml/model_artifacts/_*.csv
+ml/model_artifacts/_*.py
+docs/_generated_features_table.md

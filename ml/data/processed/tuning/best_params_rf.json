@@ -1,0 +1,21 @@
+{
+  "model": "rf",
+  "n_iter": 60,
+  "scoring": "f1_macro",
+  "cv": "team CV folds (StratifiedKFold, 5, shuffle, random_state=42)",
+  "best_params": {
+    "clf__class_weight": null,
+    "clf__max_depth": 12,
+    "clf__max_features": 0.5,
+    "clf__min_samples_leaf": 4,
+    "clf__min_samples_split": 4,
+    "clf__n_estimators": 684
+  },
+  "best_cv_macro_f1": 0.8920881959061223,
+  "best_cv_macro_f1_sd": 0.011699227431267025,
+  "train_macro_f1": 0.9655568090517813,
+  "train_cv_gap": 0.073468613145659,
+  "untuned_baseline_macro_f1": 0.8888,
+  "delta_vs_untuned_baseline": 0.003288195906122282,
+  "edge_warnings": []
+}

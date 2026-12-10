@@ -1,0 +1,13 @@
+pandas>=2.2,<3
+numpy
+scipy
+matplotlib
+seaborn
+scikit-learn
+xgboost
+imbalanced-learn
+shap
+joblib
+pytest
+jupyter
+ipykernel
