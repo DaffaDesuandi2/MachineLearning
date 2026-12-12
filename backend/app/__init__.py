@@ -1,0 +1,1 @@
+"""MindCare backend application package."""

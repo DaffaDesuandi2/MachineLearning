@@ -34,6 +34,7 @@ ALLOWED_ORIGINS = [
 
 DEFAULT_LABELS = ["Minimal", "Ringan", "Sedang", "Berat / Kritis"]
 
+# Skema 15 fitur aktif yang selaras dengan ml/src/features.py
 DEFAULT_FEATURE_SPECS = [
     {
         "name": "jenjang_dan_rumpun_studi",
@@ -52,41 +53,11 @@ DEFAULT_FEATURE_SPECS = [
         ],
     },
     {
-        "name": "status_perguruan_tinggi",
-        "type": "categorical",
-        "display": "Status Perguruan Tinggi",
-        "values": [
-            "PTN BLU / Satker",
-            "PTN Badan Hukum (PTN-BH)",
-            "PTS Akreditasi Unggul",
-            "Perguruan Tinggi Keagamaan",
-            "Politeknik Negeri / Vokasi",
-        ],
-    },
-    {
-        "name": "provinsi_domisili_kampus",
-        "type": "categorical",
-        "display": "Provinsi Domisili Kampus",
-        "values": [
-            "Aceh", "Bali", "Banten", "Bengkulu", "DI Yogyakarta", "DKI Jakarta",
-            "Gorontalo", "Jambi", "Jawa Barat", "Jawa Tengah", "Jawa Timur",
-            "Kalimantan Barat", "Kalimantan Selatan", "Kalimantan Tengah",
-            "Kalimantan Timur", "Kalimantan Utara", "Kep. Bangka Belitung",
-            "Kepulauan Riau", "Lampung", "Maluku", "Maluku Utara",
-            "Nusa Tenggara Barat", "Nusa Tenggara Timur", "Papua",
-            "Papua Barat", "Papua Barat Daya", "Papua Pegunungan",
-            "Papua Selatan", "Papua Tengah", "Riau", "Sulawesi Barat",
-            "Sulawesi Selatan", "Sulawesi Tengah", "Sulawesi Tenggara",
-            "Sulawesi Utara", "Sumatera Barat", "Sumatera Selatan",
-            "Sumatera Utara",
-        ],
-    },
-    {
         "name": "semester_studi",
         "type": "numeric",
         "display": "Semester Studi",
         "min": 1,
-        "max": 14,
+        "max": 13,
     },
     {
         "name": "golongan_ukt",
@@ -104,29 +75,29 @@ DEFAULT_FEATURE_SPECS = [
         "name": "indeks_prestasi_kumulatif_ipk",
         "type": "numeric",
         "display": "Indeks Prestasi Kumulatif (IPK)",
-        "min": 0.0,
+        "min": 1.8,
         "max": 4.0,
     },
     {
         "name": "beban_sks_semester_ini",
         "type": "numeric",
         "display": "Beban SKS Semester Ini",
-        "min": 0,
-        "max": 26,
+        "min": 6,
+        "max": 24,
     },
     {
         "name": "durasi_layar_harian_jam",
         "type": "numeric",
         "display": "Durasi Layar Harian (Jam)",
-        "min": 0.0,
-        "max": 24.0,
+        "min": 3.0,
+        "max": 16.0,
     },
     {
         "name": "durasi_tidur_harian_jam",
         "type": "numeric",
         "display": "Durasi Tidur Harian (Jam)",
-        "min": 0.0,
-        "max": 24.0,
+        "min": 2.5,
+        "max": 9.5,
     },
     {
         "name": "kondisi_tempat_tinggal",
@@ -144,8 +115,8 @@ DEFAULT_FEATURE_SPECS = [
         "name": "pengeluaran_bulanan_total_idr",
         "type": "numeric",
         "display": "Pengeluaran Bulanan Total (IDR)",
-        "min": 0,
-        "max": 50000000,
+        "min": 800000.0,
+        "max": 7500000.0,
     },
     {
         "name": "aktivitas_pekerjaan_sampingan",

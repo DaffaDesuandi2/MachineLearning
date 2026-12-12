@@ -1,4 +1,5 @@
 import json
+import logging
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -14,6 +15,8 @@ from .config import (
     MODEL_VERSION_FALLBACK,
     USE_MOCK_MODEL,
 )
+
+logger = logging.getLogger("mindcare.model_service")
 
 
 class ModelService:
@@ -95,7 +98,10 @@ class ModelService:
         self.model_loaded = self.pipe is not None
 
     def to_dataframe(self, payload: Dict[str, Any]) -> pd.DataFrame:
-        row = {col: payload.get(col) for col in self.features}
+        missing = [col for col in self.features if col not in payload]
+        if missing:
+            raise ValueError(f"Kolom wajib tidak ada di payload: {missing}")
+        row = {col: payload[col] for col in self.features}
         return pd.DataFrame([row], columns=self.features)
 
     def _select_class_index(self, proba: np.ndarray) -> int:
@@ -177,7 +183,14 @@ class ModelService:
 
     def _aggregate_base_feature(self, raw_feature_name: str) -> str:
         name = raw_feature_name
-        for prefix in ("num__", "cat__", "ord__", "remainder__"):
+        for prefix in (
+            "numeric__",
+            "categorical__",
+            "num__",
+            "cat__",
+            "ord__",
+            "remainder__",
+        ):
             if name.startswith(prefix):
                 name = name[len(prefix) :]
                 break
@@ -234,7 +247,10 @@ class ModelService:
             idx = self._select_class_index(proba)
             try:
                 factors = self.compute_top_factors(df_row, idx, k=3)
-            except Exception:
+            except Exception as exc:
+                logger.warning(
+                    "Gagal menghitung top_factors: %s", exc.__class__.__name__
+                )
                 factors = []
 
         probabilities = {

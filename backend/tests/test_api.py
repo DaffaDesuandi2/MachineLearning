@@ -4,8 +4,6 @@ from app.main import app
 
 SAMPLE_LOW_RISK = {
     "jenjang_dan_rumpun_studi": "Ilmu Komputer & IT",
-    "status_perguruan_tinggi": "PTN BLU / Satker",
-    "provinsi_domisili_kampus": "Lampung",
     "semester_studi": 5,
     "golongan_ukt": "UKT Golongan 3-4 (Rp 2jt - 4jt)",
     "indeks_prestasi_kumulatif_ipk": 3.65,
@@ -46,7 +44,7 @@ def test_health_schema_and_model_info():
         res_schema = client.get("/api/v1/form-schema")
         assert res_schema.status_code == 200
         schema_body = res_schema.json()
-        assert len(schema_body["features"]) == 17
+        assert len(schema_body["features"]) == 15
 
         res_info = client.get("/api/v1/model-info")
         assert res_info.status_code == 200
@@ -78,11 +76,11 @@ def test_boundary_values_accepted():
         min_boundary = {
             **SAMPLE_LOW_RISK,
             "semester_studi": 1,
-            "indeks_prestasi_kumulatif_ipk": 0.0,
-            "beban_sks_semester_ini": 0,
-            "durasi_layar_harian_jam": 0.0,
-            "durasi_tidur_harian_jam": 0.0,
-            "pengeluaran_bulanan_total_idr": 0,
+            "indeks_prestasi_kumulatif_ipk": 1.8,
+            "beban_sks_semester_ini": 6,
+            "durasi_layar_harian_jam": 3.0,
+            "durasi_tidur_harian_jam": 2.5,
+            "pengeluaran_bulanan_total_idr": 800000,
             "skor_tekanan_finansial": 1,
             "skor_kecemasan_akademik": 1,
             "skor_tekanan_masa_depan_karir": 1,
@@ -94,12 +92,12 @@ def test_boundary_values_accepted():
 
         max_boundary = {
             **SAMPLE_LOW_RISK,
-            "semester_studi": 14,
+            "semester_studi": 13,
             "indeks_prestasi_kumulatif_ipk": 4.0,
-            "beban_sks_semester_ini": 26,
-            "durasi_layar_harian_jam": 24.0,
-            "durasi_tidur_harian_jam": 24.0,
-            "pengeluaran_bulanan_total_idr": 50000000,
+            "beban_sks_semester_ini": 24,
+            "durasi_layar_harian_jam": 16.0,
+            "durasi_tidur_harian_jam": 9.5,
+            "pengeluaran_bulanan_total_idr": 7500000,
             "skor_tekanan_finansial": 5,
             "skor_kecemasan_akademik": 5,
             "skor_tekanan_masa_depan_karir": 5,
@@ -139,11 +137,12 @@ def test_returns_503_when_model_unavailable():
         finally:
             app.state.model_service = original_service
 
+
 def test_validation_rejects_invalid_category():
     with TestClient(app) as client:
         bad_category = {
             **SAMPLE_LOW_RISK,
-            "provinsi_domisili_kampus": "Negeri Antah Berantah",
+            "golongan_ukt": "UKT Golongan 99 (tidak ada)",
         }
         res = client.post("/api/v1/screening", json=bad_category)
         assert res.status_code == 422
