@@ -1,77 +1,129 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, HeartHandshake, ShieldCheck, Sparkles } from 'lucide-react'
 import { Disclaimer } from '../components/Disclaimer'
 
-/**
- * Halaman Beranda (/) yang memperkenalkan MindCare secara ramah dan non-klinis.
- */
 export function Home() {
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-teal-100 bg-white p-6 shadow-sm sm:p-8">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-medium text-teal-800">
-          <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-          Anonim &amp; Tanpa Login
-        </span>
+    <div className="divide-y divide-[var(--border-soft)]">
+      {/* Bagian pembuka asimetris: fokus utama pada ajakan skrining dan ringkasan cakupan */}
+      <section className="grid gap-8 py-8 sm:py-12 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
+        <div>
+          <h1 className="mc-h1">
+            Cek beban akademik dan kondisi mentalmu secara anonim
+          </h1>
 
-        <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-          Kenali Kondisi Kesehatan Mental Akademikmu Lebih Awal
-        </h1>
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]">
+            MindCare membantu mahasiswa mengenali tingkat risiko stres, kecemasan, dan gejala
+            depresi melalui 15 pertanyaan seputar studi, tidur, pengeluaran, dan keluhan
+            fisik mingguan.
+          </p>
 
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          MindCare membantu mahasiswa melakukan refleksi dan skrining awal terhadap beban
-          akademik, kebiasaan sehari-hari, serta tingkat risiko masalah kesehatan mental
-          dalam waktu kurang dari 3 menit.
-        </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link to="/skrining" className="mc-btn-primary mc-focus">
+              Mulai Skrining
+            </Link>
+            <Link to="/bantuan" className="mc-btn-secondary mc-focus">
+              Lihat Sumber Bantuan
+            </Link>
+          </div>
 
-        <div className="mt-6">
-          <Disclaimer />
+          <div className="mt-6">
+            <Disclaimer />
+          </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link
-            to="/skrining"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-6 py-3.5 text-base font-semibold text-white transition-colors hover:bg-teal-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-          >
-            Mulai Skrining
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
-
-          <Link
-            to="/bantuan"
-            className="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-5 py-3.5 text-base font-medium text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700"
-          >
-            Lihat Sumber Bantuan
-          </Link>
-        </div>
+        <aside
+          aria-label="Ringkasan sesi skrining"
+          className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-surface)] p-5 sm:p-6"
+        >
+          <h2 className="text-base font-semibold text-[var(--text-main)]">
+            Ringkasan satu sesi
+          </h2>
+          <dl className="mt-4 divide-y divide-[var(--border-soft)] text-sm">
+            <div className="pb-3">
+              <dt className="font-medium text-[var(--text-muted)]">Jumlah pertanyaan</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-main)]">
+                15 isian pilihan dan angka
+              </dd>
+            </div>
+            <div className="py-3">
+              <dt className="font-medium text-[var(--text-muted)]">Kategori hasil</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-main)]">
+                Minimal, Ringan, Sedang, dan Berat / Kritis
+              </dd>
+            </div>
+            <div className="pt-3">
+              <dt className="font-medium text-[var(--text-muted)]">Penyimpanan data</dt>
+              <dd className="mt-1 font-semibold text-[var(--text-main)]">
+                Tidak ada login, tidak disimpan di server maupun localStorage
+              </dd>
+            </div>
+          </dl>
+        </aside>
       </section>
 
-      <section aria-label="Keunggulan dan privasi" className="grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <ShieldCheck className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">Privasi Terjaga</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Tidak perlu nama, NIM, atau email. Jawaban hanya diproses sesaat di memori
-            untuk menghitung hasil.
+      {/* Penjelasan isi hasil skrining dalam daftar terstruktur tanpa kartu seragam */}
+      <section className="grid gap-8 py-8 sm:py-12 md:grid-cols-[5fr_7fr] md:gap-10">
+        <div>
+          <h2 className="mc-h2">Apa yang ditampilkan setelah mengirim jawaban</h2>
+          <p className="mt-3 text-base leading-relaxed text-[var(--text-body)]">
+            Hasil disusun dengan bahasa yang tenang dan tidak menghakimi agar mudah dibaca
+            sebagai bahan refleksi awal.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <Sparkles className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">Faktor Pendukung</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Menampilkan tingkat keyakinan model serta 3 faktor utama yang paling berkaitan
-            dengan hasil skriningmu.
-          </p>
-        </div>
+        <dl className="divide-y divide-[var(--border-soft)] border-t border-[var(--border-soft)] md:border-t-0">
+          <div className="py-4 md:pt-0">
+            <dt className="text-base font-semibold text-[var(--text-main)]">
+              Tingkat risiko dan distribusi keyakinan model
+            </dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[var(--text-body)]">
+              Menampilkan salah satu dari empat tingkat risiko beserta persentase keyakinan
+              model pada tiap kelas, bukan pernyataan kepastian medis.
+            </dd>
+          </div>
+          <div className="py-4">
+            <dt className="text-base font-semibold text-[var(--text-main)]">
+              Tiga faktor utama yang paling berkaitan
+            </dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[var(--text-body)]">
+              Menjelaskan variabel input yang paling berkontribusi terhadap hasilmu di dalam
+              model sebagai asosiasi statistik, bukan hubungan sebab-akibat langsung.
+            </dd>
+          </div>
+          <div className="py-4 md:pb-0">
+            <dt className="text-base font-semibold text-[var(--text-main)]">
+              Saran langkah dan akses bantuan profesional
+            </dt>
+            <dd className="mt-1 text-sm leading-relaxed text-[var(--text-body)]">
+              Memberikan saran praktis sesuai kategori hasil. Jika hasil masuk kategori Berat /
+              Kritis, kontak bantuan dan catatan darurat ditampilkan paling atas.
+            </dd>
+          </div>
+        </dl>
+      </section>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5">
-          <HeartHandshake className="h-6 w-6 text-teal-700" aria-hidden="true" />
-          <h2 className="mt-3 text-base font-semibold text-slate-900">Langkah Lanjut</h2>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-            Dilengkapi saran praktis serta informasi kontak layanan konseling dan bantuan
-            profesional.
-          </p>
+      {/* Pita informasi privasi dan keterbatasan model */}
+      <section className="py-8 sm:py-12">
+        <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-6 sm:p-8">
+          <div className="grid gap-6 md:grid-cols-2 md:items-center">
+            <div>
+              <h2 className="text-lg font-semibold text-[var(--text-main)]">
+                Privasi dan batasan model dijelaskan terbuka
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--text-body)]">
+                Kamu bisa memeriksa cara data diproses tanpa penyimpanan serta melihat metrik
+                dan keterbatasan model sebelum menggunakan aplikasi.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3 md:justify-end">
+              <Link to="/privasi" className="mc-btn-secondary mc-focus">
+                Kebijakan Privasi
+              </Link>
+              <Link to="/tentang" className="mc-btn-secondary mc-focus">
+                Transparansi Model
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </div>

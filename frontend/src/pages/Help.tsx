@@ -1,98 +1,93 @@
-import { AlertTriangle, Building2, PhoneCall } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-/**
- * Halaman Bantuan (/bantuan) berisi layanan konseling, darurat, dan tanda perlu segera mencari bantuan.
- */
 export function Help() {
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-teal-100 bg-white p-6 shadow-sm sm:p-8">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900">
-          Sumber Bantuan &amp; Layanan Konseling
-        </h1>
-        <p className="mt-2 text-base leading-relaxed text-slate-600">
-          Kamu tidak harus menghadapi tekanan akademik atau emosional sendirian. Berbicara
-          dengan tenaga profesional atau konselor adalah langkah yang bijak dan aman.
+    <div className="divide-y divide-[var(--border-soft)]">
+      <section className="py-8 sm:py-12">
+        <h1 className="mc-h1">Sumber bantuan dan layanan konseling</h1>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--text-body)]">
+          Kamu tidak harus menghadapi tekanan akademik atau emosional sendirian. Menghubungi
+          konselor kampus atau tenaga kesehatan profesional adalah langkah yang aman.
         </p>
 
-        <div className="mt-6 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-950">
-          <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-700" aria-hidden="true" />
-            <div>
-              <h2 className="text-base font-semibold">Situasi Darurat</h2>
-              <p className="mt-1 text-sm leading-relaxed">
-                Jika kamu sedang merasa ingin menyakiti diri sendiri, kehilangan kendali,
-                atau berada dalam bahaya, segera hubungi layanan darurat nasional{' '}
-                <strong>112</strong> atau <strong>119</strong>, datangi IGD rumah sakit
-                terdekat, atau hubungi orang terpercaya sekarang.
-              </p>
-            </div>
-          </div>
-        </div>
+        <aside
+          aria-label="Informasi situasi darurat"
+          className="mt-6 rounded-lg border border-rose-300 bg-rose-50 p-5 text-rose-950"
+        >
+          <h2 className="text-base font-semibold">Jika sedang berada dalam situasi darurat</h2>
+          <p className="mt-1.5 text-sm leading-relaxed">
+            Bila kamu merasa ingin menyakiti diri sendiri, kehilangan kendali, atau berada
+            dalam bahaya, segera hubungi layanan darurat nasional <strong>112</strong> atau{' '}
+            <strong>119</strong>, datangi IGD rumah sakit terdekat, atau hubungi orang
+            terpercaya sekarang.
+          </p>
+        </aside>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="flex items-center gap-2 text-teal-800">
-            <Building2 className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-slate-900">
-              Layanan Konseling Kampus
-            </h2>
-          </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
-            Banyak perguruan tinggi menyediakan unit konseling mahasiswa gratis atau
-            terjangkau melalui bagian kemahasiswaan maupun klinik kampus.
+      <section className="grid gap-6 py-8 sm:py-10 md:grid-cols-2">
+        <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-6">
+          <h2 className="text-lg font-semibold text-[var(--text-main)]">
+            Layanan konseling kampus
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-body)]">
+            Banyak perguruan tinggi menyediakan layanan konseling mahasiswa gratis atau
+            terjangkau melalui unit kemahasiswaan atau klinik kampus.
           </p>
-          <div className="mt-4 rounded-xl bg-slate-50 p-3.5 text-sm text-slate-700">
-            <p className="font-medium">Kontak Unit Konseling Kampus:</p>
-            <p className="mt-1 text-slate-600">
-              Lengkapi dengan nama unit, nomor resmi, dan jam layanan kampus timmu sebelum
-              rilis.
+          <div className="mt-4 rounded-md border border-[var(--border-soft)] bg-[var(--bg-surface)] p-4 text-sm text-[var(--text-body)]">
+            <p className="font-semibold text-[var(--text-main)]">
+              Kontak resmi kampus (lengkapi sebelum rilis)
+            </p>
+            <p className="mt-1">
+              Masukkan nama unit konseling, nomor kontak resmi, dan jam layanan kampusmu di
+              bagian ini sebelum aplikasi dipakai pengguna.
             </p>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="flex items-center gap-2 text-teal-800">
-            <PhoneCall className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-lg font-semibold text-slate-900">
-              Layanan Kesehatan Jiwa Resmi
-            </h2>
-          </div>
-          <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-slate-600">
-            <li>
-              <strong>Puskesmas / RSUD / RSJ Terdekat:</strong> Menyediakan layanan poli
-              psikologi atau psikiatri (dapat diakses dengan BPJS Kesehatan).
-            </li>
-            <li>
-              <strong>Kementerian Kesehatan RI:</strong> Cek kanal layanan kesehatan jiwa
-              resmi Kemenkes sebelum rilis untuk memastikan nomor &amp; jam operasional
-              terbaru.
-            </li>
-            <li>
-              <strong>Darurat Nasional:</strong> Hubungi <strong>112</strong> atau{' '}
-              <strong>119</strong> untuk kondisi gawat darurat.
-            </li>
-          </ul>
+        <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--bg-card)] p-6">
+          <h2 className="text-lg font-semibold text-[var(--text-main)]">
+            Layanan kesehatan jiwa umum
+          </h2>
+          <dl className="mt-3 space-y-3 text-sm leading-relaxed text-[var(--text-body)]">
+            <div>
+              <dt className="font-semibold text-[var(--text-main)]">
+                Puskesmas, RSUD, atau RSJ terdekat
+              </dt>
+              <dd className="mt-0.5">
+                Menyediakan poli psikologi atau psikiatri dan dapat diakses menggunakan BPJS
+                Kesehatan.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-[var(--text-main)]">
+                Kanal resmi Kementerian Kesehatan RI
+              </dt>
+              <dd className="mt-0.5">
+                Verifikasi nomor layanan kesehatan jiwa resmi Kemenkes dan jam operasionalnya
+                langsung dari situs resmi sebelum rilis.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-[var(--text-main)]">
+                Layanan darurat nasional
+              </dt>
+              <dd className="mt-0.5">Hubungi 112 atau 119 untuk kondisi gawat darurat.</dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Kapan Sebaiknya Mencari Bantuan Profesional?
-        </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">
-          <li>Keluhan sedih, cemas, atau hampa berlangsung terus-menerus lebih dari 2 minggu.</li>
-          <li>Pola tidur dan makan terganggu parah hingga menghambat kuliah atau aktivitas harian.</li>
-          <li>Muncul keluhan fisik berulang tanpa sebab medis yang jelas akibat stres berat.</li>
-          <li>Merasa kewalahan, putus asa, atau menarik diri dari teman dan keluarga.</li>
+      <section className="py-8 sm:py-10">
+        <h2 className="mc-h2">Tanda sebaiknya segera mencari bantuan profesional</h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-body)] sm:text-base">
+          <li>Perasaan sedih, cemas, atau hampa berlangsung terus-menerus lebih dari dua minggu.</li>
+          <li>Pola tidur atau makan terganggu parah hingga menghambat kuliah dan aktivitas harian.</li>
+          <li>Muncul keluhan fisik berulang akibat tekanan berat tanpa sebab medis yang jelas.</li>
+          <li>Merasa kewalahan, putus asa, atau mulai menarik diri dari lingkungan sekitar.</li>
         </ul>
-        <div className="mt-5">
-          <Link
-            to="/skrining"
-            className="inline-flex items-center rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-teal-800"
-          >
+
+        <div className="mt-6">
+          <Link to="/skrining" className="mc-btn-primary mc-focus">
             Kembali ke Skrining
           </Link>
         </div>
