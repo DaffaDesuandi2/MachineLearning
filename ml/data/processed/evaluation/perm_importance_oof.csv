@@ -1,0 +1,16 @@
+feature,importance
+frekuensi_keluhan_somatik_mingguan,0.3694963550125789
+skor_kecemasan_akademik,0.30254880157215835
+golongan_ukt,0.15680803934004564
+durasi_tidur_harian_jam,0.13712219488046956
+skor_kesepian_dan_isolasi_sosial,0.11646844900864442
+skor_tekanan_finansial,0.06488433536370661
+skor_tekanan_masa_depan_karir,0.0636278865150521
+beban_sks_semester_ini,0.046611665643819654
+semester_studi,0.002547165513792114
+kondisi_tempat_tinggal,0.0006197006729427246
+indeks_prestasi_kumulatif_ipk,0.0002622532093109654
+durasi_layar_harian_jam,-0.000323349384480629
+jenjang_dan_rumpun_studi,-0.0003942936797473618
+pengeluaran_bulanan_total_idr,-0.0008519745585595206
+aktivitas_pekerjaan_sampingan,-0.0015416340613771862

@@ -1,0 +1,149 @@
+{
+  "permutation_oof": {
+    "frekuensi_keluhan_somatik_mingguan": 0.3694963550125789,
+    "skor_kecemasan_akademik": 0.3025488015721583,
+    "golongan_ukt": 0.1568080393400456,
+    "durasi_tidur_harian_jam": 0.1371221948804695,
+    "skor_kesepian_dan_isolasi_sosial": 0.1164684490086444,
+    "skor_tekanan_finansial": 0.0648843353637066,
+    "skor_tekanan_masa_depan_karir": 0.0636278865150521,
+    "beban_sks_semester_ini": 0.0466116656438196,
+    "semester_studi": 0.0025471655137921,
+    "kondisi_tempat_tinggal": 0.0006197006729427,
+    "indeks_prestasi_kumulatif_ipk": 0.0002622532093109,
+    "durasi_layar_harian_jam": -0.0003233493844806,
+    "jenjang_dan_rumpun_studi": -0.0003942936797473,
+    "pengeluaran_bulanan_total_idr": -0.0008519745585595,
+    "aktivitas_pekerjaan_sampingan": -0.0015416340613771
+  },
+  "gain": {
+    "frekuensi_keluhan_somatik_mingguan": 0.24640776216983795,
+    "golongan_ukt": 0.20649485290050507,
+    "skor_kecemasan_akademik": 0.14034120738506317,
+    "jenjang_dan_rumpun_studi": 0.06757933646440506,
+    "skor_tekanan_finansial": 0.05637133866548538,
+    "skor_kesepian_dan_isolasi_sosial": 0.052134618163108826,
+    "skor_tekanan_masa_depan_karir": 0.043297525495290756,
+    "aktivitas_pekerjaan_sampingan": 0.04260623827576637,
+    "durasi_tidur_harian_jam": 0.0405263677239418,
+    "kondisi_tempat_tinggal": 0.04010564088821411,
+    "semester_studi": 0.024894803762435913,
+    "beban_sks_semester_ini": 0.01959584280848503,
+    "indeks_prestasi_kumulatif_ipk": 0.007420729845762253,
+    "pengeluaran_bulanan_total_idr": 0.006307066418230534,
+    "durasi_layar_harian_jam": 0.0059165493585169315
+  },
+  "mean_abs_shap_high": {
+    "frekuensi_keluhan_somatik_mingguan": 2.9111664295196533,
+    "durasi_tidur_harian_jam": 2.719569206237793,
+    "golongan_ukt": 2.5661089420318604,
+    "skor_kesepian_dan_isolasi_sosial": 2.0048794746398926,
+    "skor_kecemasan_akademik": 1.7124170064926147,
+    "skor_tekanan_masa_depan_karir": 1.616539716720581,
+    "skor_tekanan_finansial": 1.3971904516220093,
+    "beban_sks_semester_ini": 1.1967016458511353,
+    "semester_studi": 0.269050657749176,
+    "pengeluaran_bulanan_total_idr": 0.1567264348268509,
+    "durasi_layar_harian_jam": 0.11721943318843842,
+    "indeks_prestasi_kumulatif_ipk": 0.11542333662509918,
+    "kondisi_tempat_tinggal": 0.08947985619306564,
+    "jenjang_dan_rumpun_studi": 0.048101574182510376,
+    "aktivitas_pekerjaan_sampingan": 0.04637297987937927
+  },
+  "consistency_check": "passed",
+  "local_examples": [
+    {
+      "class": "Minimal",
+      "factors": [
+        {
+          "feature": "skor_kesepian_dan_isolasi_sosial",
+          "label": "Skor Kesepian & Isolasi Sosial",
+          "direction": "meningkatkan",
+          "impact": 2.017
+        },
+        {
+          "feature": "durasi_tidur_harian_jam",
+          "label": "Durasi Tidur Harian (Jam)",
+          "direction": "meningkatkan",
+          "impact": 1.746
+        },
+        {
+          "feature": "skor_tekanan_finansial",
+          "label": "Skor Tekanan Finansial",
+          "direction": "menurunkan",
+          "impact": 1.65
+        }
+      ]
+    },
+    {
+      "class": "Ringan",
+      "factors": [
+        {
+          "feature": "frekuensi_keluhan_somatik_mingguan",
+          "label": "Frekuensi Keluhan Somatik Mingguan",
+          "direction": "meningkatkan",
+          "impact": 2.019
+        },
+        {
+          "feature": "skor_kesepian_dan_isolasi_sosial",
+          "label": "Skor Kesepian & Isolasi Sosial",
+          "direction": "menurunkan",
+          "impact": 0.507
+        },
+        {
+          "feature": "golongan_ukt",
+          "label": "Golongan UKT",
+          "direction": "meningkatkan",
+          "impact": 0.374
+        }
+      ]
+    },
+    {
+      "class": "Sedang",
+      "factors": [
+        {
+          "feature": "skor_kecemasan_akademik",
+          "label": "Skor Kecemasan Akademik",
+          "direction": "meningkatkan",
+          "impact": 5.523
+        },
+        {
+          "feature": "frekuensi_keluhan_somatik_mingguan",
+          "label": "Frekuensi Keluhan Somatik Mingguan",
+          "direction": "meningkatkan",
+          "impact": 0.494
+        },
+        {
+          "feature": "skor_kesepian_dan_isolasi_sosial",
+          "label": "Skor Kesepian & Isolasi Sosial",
+          "direction": "menurunkan",
+          "impact": 0.379
+        }
+      ]
+    },
+    {
+      "class": "Berat / Kritis",
+      "factors": [
+        {
+          "feature": "frekuensi_keluhan_somatik_mingguan",
+          "label": "Frekuensi Keluhan Somatik Mingguan",
+          "direction": "meningkatkan",
+          "impact": 3.899
+        },
+        {
+          "feature": "golongan_ukt",
+          "label": "Golongan UKT",
+          "direction": "meningkatkan",
+          "impact": 3.456
+        },
+        {
+          "feature": "skor_kesepian_dan_isolasi_sosial",
+          "label": "Skor Kesepian & Isolasi Sosial",
+          "direction": "meningkatkan",
+          "impact": 2.203
+        }
+      ]
+    }
+  ],
+  "note": "Importance = association inside the model, not causation."
+}

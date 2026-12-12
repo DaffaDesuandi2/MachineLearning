@@ -1,0 +1,68 @@
+column,group,n,macro_f1,recall_high
+jenjang_dan_rumpun_studi,MIPA & Sains Murni,134,0.9428295083129844,1.0
+jenjang_dan_rumpun_studi,Sastra & Seni Desain,94,0.9613313990973567,0.9333333333333333
+jenjang_dan_rumpun_studi,Ekonomi & Bisnis,308,0.9626960192419136,1.0
+jenjang_dan_rumpun_studi,Hukum,159,0.9358012839169332,1.0
+jenjang_dan_rumpun_studi,Ilmu Sosial & Politik,207,0.9623035099841976,0.9615384615384616
+jenjang_dan_rumpun_studi,Teknik & Rekayasa,354,0.928521798843588,0.9811320754716981
+jenjang_dan_rumpun_studi,Ilmu Komputer & IT,358,0.953848567773069,0.9574468085106383
+jenjang_dan_rumpun_studi,Kedokteran & Kesehatan,236,0.9510400840211022,0.9736842105263158
+jenjang_dan_rumpun_studi,Pendidikan & Keguruan,150,0.9457787592649001,0.9629629629629629
+golongan_ukt,UKT Golongan 5-6 (Rp 5jt - 8jt),509,0.916635256450402,0.9487179487179487
+golongan_ukt,UKT Golongan 7-8 (> Rp 9jt),271,0.9314141414141414,1.0
+golongan_ukt,UKT Golongan 1-2 (Rp 500rb - 1jt),243,0.9703191810101717,1.0
+golongan_ukt,UKT Golongan 3-4 (Rp 2jt - 4jt),654,0.9544204555570581,1.0
+golongan_ukt,Penerima Beasiswa KIP-Kuliah / Penuh,323,0.9488143868128168,0.9642857142857143
+kondisi_tempat_tinggal,Kost Sendiri,903,0.945611149627746,0.9820359281437125
+kondisi_tempat_tinggal,Kontrakan Bersama Teman,422,0.9509701997237251,0.9661016949152542
+kondisi_tempat_tinggal,Asrama Mahasiswa,139,0.9593505148761694,0.9444444444444444
+kondisi_tempat_tinggal,Tinggal Bersama Orang Tua,432,0.9623691002643772,0.9736842105263158
+kondisi_tempat_tinggal,Rumah Saudara/Kerabat,104,0.9100742447516641,1.0
+aktivitas_pekerjaan_sampingan,Freelance / Desain / Coding,318,0.941817561833858,0.9772727272727273
+aktivitas_pekerjaan_sampingan,Tidak Bekerja / Fokus Kuliah,922,0.9567342974384632,0.9797297297297297
+aktivitas_pekerjaan_sampingan,Ojek Online / Kurir Logistik,202,0.9708743657507887,1.0
+aktivitas_pekerjaan_sampingan,Kerja Part-Time F&B / Ritel,379,0.9342410173913488,0.9791666666666666
+aktivitas_pekerjaan_sampingan,Usaha Online / Jualan Medsos,179,0.9318636422294959,0.9090909090909091
+provinsi_domisili_kampus,Jawa Tengah,45,0.9766708701134931,1.0
+provinsi_domisili_kampus,Lampung,39,0.9810281517747858,1.0
+provinsi_domisili_kampus,Kepulauan Riau,58,0.9707407407407407,1.0
+provinsi_domisili_kampus,Gorontalo,50,0.9408176569193518,1.0
+provinsi_domisili_kampus,Papua Tengah,48,0.8745370370370371,1.0
+provinsi_domisili_kampus,Sumatera Barat,53,0.9422043010752689,1.0
+provinsi_domisili_kampus,DI Yogyakarta,51,0.867536717752235,0.9333333333333333
+provinsi_domisili_kampus,Sulawesi Barat,56,0.9105875214885226,1.0
+provinsi_domisili_kampus,Sulawesi Utara,42,0.8973155467720685,1.0
+provinsi_domisili_kampus,Papua Barat Daya,53,0.9543422733077905,1.0
+provinsi_domisili_kampus,Riau,54,0.9481947622679888,1.0
+provinsi_domisili_kampus,Kalimantan Barat,57,0.9095238095238094,0.75
+provinsi_domisili_kampus,Papua Selatan,60,1.0,1.0
+provinsi_domisili_kampus,DKI Jakarta,53,0.9394527041585865,1.0
+provinsi_domisili_kampus,Bengkulu,51,0.9824561403508771,1.0
+provinsi_domisili_kampus,Kalimantan Selatan,57,0.9740740740740741,0.9333333333333333
+provinsi_domisili_kampus,Kalimantan Utara,54,0.9721485411140584,1.0
+provinsi_domisili_kampus,Jawa Timur,67,0.9235690235690235,1.0
+provinsi_domisili_kampus,Sulawesi Tengah,51,0.9644607843137254,1.0
+provinsi_domisili_kampus,Kalimantan Tengah,53,0.984744469870328,1.0
+provinsi_domisili_kampus,Kep. Bangka Belitung,56,0.9692157832890098,0.9
+provinsi_domisili_kampus,Aceh,58,0.9467037200088048,1.0
+provinsi_domisili_kampus,Sumatera Selatan,58,0.9594366197183098,1.0
+provinsi_domisili_kampus,Papua Pegunungan,59,0.9252136752136753,1.0
+provinsi_domisili_kampus,Jawa Barat,56,0.9369984304194829,1.0
+provinsi_domisili_kampus,Jambi,49,0.9398931742508324,0.875
+provinsi_domisili_kampus,Bali,39,0.8795705649364186,0.8
+provinsi_domisili_kampus,Nusa Tenggara Timur,63,0.9583739045764362,1.0
+provinsi_domisili_kampus,Banten,52,0.9263429389759177,1.0
+provinsi_domisili_kampus,Maluku Utara,54,0.9633083020442219,1.0
+provinsi_domisili_kampus,Sulawesi Selatan,55,1.0,1.0
+provinsi_domisili_kampus,Papua Barat,55,0.9518939393939394,1.0
+provinsi_domisili_kampus,Kalimantan Timur,45,0.9844134536505332,1.0
+provinsi_domisili_kampus,Nusa Tenggara Barat,52,0.9501594896331738,1.0
+provinsi_domisili_kampus,Papua,53,0.9542857142857143,1.0
+provinsi_domisili_kampus,Sumatera Utara,47,0.9772296015180266,1.0
+provinsi_domisili_kampus,Sulawesi Tenggara,44,0.9274074981622152,1.0
+provinsi_domisili_kampus,Maluku,53,0.9120653195488722,1.0
+status_perguruan_tinggi,PTN Badan Hukum (PTN-BH),711,0.9458224129913523,0.9736842105263158
+status_perguruan_tinggi,PTN BLU / Satker,596,0.9561986837524086,0.9759036144578314
+status_perguruan_tinggi,PTS Akreditasi Unggul,406,0.950358990602893,0.9811320754716981
+status_perguruan_tinggi,Politeknik Negeri / Vokasi,180,0.9567599067599067,1.0
+status_perguruan_tinggi,Perguruan Tinggi Keagamaan,107,0.9222537878787879,0.9375
