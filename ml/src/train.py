@@ -1,13 +1,14 @@
-"""Tahap 7-8: evaluate and explain the tuned models.
+"""Tahap 7-10 end to end: evaluate, explain, export and hand off the model.
 
 Run from the repository root::
 
     python ml/src/train.py evaluate   # Tahap 7 (uses the locked test set ONCE for final scores)
     python ml/src/train.py explain    # Tahap 8
+    python ml/src/train.py export     # Tahap 9 (artifacts for the backend)
     python ml/src/train.py all
 
-The notebooks ``05_evaluation.ipynb`` and ``06_explainability.ipynb`` call the same
-functions and show the saved results. Export for the backend is Tahap 9 (not done yet).
+The notebooks ``05_evaluation.ipynb``, ``06_explainability.ipynb`` and
+``07_export_handoff.ipynb`` call the same functions and show the saved results.
 MindCare is a **screening** tool, not a diagnosis tool.
 """
 
@@ -15,12 +16,16 @@ from __future__ import annotations
 
 import io
 import json
+import platform
 import sys
+from datetime import date
 from pathlib import Path
 
 import joblib
 import numpy as np
 import pandas as pd
+import sklearn
+import xgboost
 
 _SRC = str(Path(__file__).resolve().parents[2] / "ml" / "src")
 if _SRC not in sys.path:
@@ -33,6 +38,7 @@ import features  # noqa: E402
 
 XGB_PATH = ev.ARTIFACT_DIR / "mindcare_xgboost_pipeline.joblib"
 RF_PATH = ev.ARTIFACT_DIR / "mindcare_rf_pipeline.joblib"
+MODEL_VERSION = "1.0.0"
 
 # Display names shown in the web form and in "main factors" (same wording as the backend specs).
 DISPLAY = {
@@ -52,6 +58,14 @@ DISPLAY = {
     "skor_kesepian_dan_isolasi_sosial": "Skor Kesepian & Isolasi Sosial",
     "frekuensi_keluhan_somatik_mingguan": "Frekuensi Keluhan Somatik Mingguan",
 }
+LIMITATIONS = [
+    "Model berfungsi sebagai alat skrining awal dan bukan diagnosis klinis.",
+    "Data pelatihan bukan data klinis dan kemungkinan sintetis/diperkaya model bahasa; skor tinggi bukan akurasi klinis.",
+    "Model belum divalidasi pada mahasiswa nyata dan dapat berkinerja berbeda antar kelompok.",
+    "Faktor yang ditampilkan menunjukkan keterkaitan dalam model, bukan hubungan sebab-akibat.",
+]
+
+
 def _native(o):
     if isinstance(o, np.integer):
         return int(o)
@@ -206,12 +220,162 @@ def run_explain(verbose: bool = True) -> dict:
     return out
 
 
+# ======================================================================================
+# Tahap 9 - export for the backend
+# ======================================================================================
+
+
+def _feature_specs(X: pd.DataFrame) -> list[dict]:
+    specs = []
+    for col in features.FEATURE_ORDER:
+        if col in features.CAT_COLS:
+            values = list(features.CATEGORY_VALUES[col])
+            seen = set(X[col].dropna().astype(str).unique())
+            assert seen <= set(values), f"{col}: categories in data not in features.CATEGORY_VALUES: {seen - set(values)}"
+            specs.append({"name": col, "type": "categorical", "values": values, "display": DISPLAY[col]})
+        else:
+            r = features.VALID_RANGES[col]
+            specs.append({"name": col, "type": "numeric", "dtype": "float" if r["type"] == "float" else "int",
+                          "min": r["min"], "max": r["max"], "unit": r["unit"], "display": DISPLAY[col]})
+    return specs
+
+
+def _sample_inputs(pipe, X: pd.DataFrame, y: pd.Series, thr) -> list[dict]:
+    """One realistic fixture per class: a correctly predicted TRAIN row of median confidence."""
+    proba = pipe.predict_proba(X)
+    pred = ev.apply_threshold(proba, thr)
+    out = []
+    for k in range(ev.K):
+        ok = np.where((pred == k) & (y.values == k) & (~X.isna().any(axis=1).values))[0]
+        if not len(ok):
+            continue
+        order = ok[np.argsort(proba[ok, k])]
+        i = int(order[len(order) // 2])
+        out.append({
+            "note": f"fixture for class {ev.LABEL_NAMES[k]} (median-confidence correct TRAIN row)",
+            "input": {c: _native(X.iloc[i][c]) if not isinstance(X.iloc[i][c], str) else X.iloc[i][c] for c in X.columns},
+            "expected": {"risk_index": k, "risk_level": ev.LABEL_NAMES[k],
+                         "probabilities": {ev.LABEL_NAMES[j]: round(float(proba[i, j]), 4) for j in range(ev.K)}},
+        })
+    return out
+
+
+def _model_card(meta: dict, summary: dict) -> str:
+    t, tr = summary["test"], summary["test"]["random_forest"]
+    mx = t["xgboost"]
+    rows = [("Accuracy", "accuracy"), ("Macro-F1", "macro_f1"), ("Balanced accuracy", "balanced_accuracy"),
+            ("QWK", "qwk"), (f"Recall '{ev.LABEL_NAMES[ev.HI]}'", "recall_high"),
+            (f"Precision '{ev.LABEL_NAMES[ev.HI]}'", "precision_high"), ("ROC-AUC (OvR)", "roc_auc_ovr"),
+            ("Log loss", "log_loss")]
+    perf = "| Metrik (test set) | XGBoost | Random Forest | Baseline (kelas mayoritas) |\n|---|---|---|---|\n" + "\n".join(
+        f"| {n} | {mx[k]:.3f} | {tr[k]:.3f} | {t['dummy_majority'][k]:.3f} |" for n, k in rows)
+    cvx, cvr = summary["cv"]["xgb"]["macro_f1"], summary["cv"]["rf"]["macro_f1"]
+    dropped = "\n".join(f"- `{c}`: {r}" for c, r in features.DROPPED_COLS.items())
+    exp_only = "\n".join(f"- `{c}`: {r}" for c, r in features.EXPERIMENT_ONLY_COLS.items())
+    top = ", ".join(f"{DISPLAY[k]} ({v:.3f})" for k, v in list(meta["top10_features_raw"].items())[:5])
+    gap = summary["subgroup_gap"]
+    return f"""# MODEL CARD - MindCare v{meta['version']}
+
+## Tujuan penggunaan
+Skrining awal edukatif tingkat keparahan depresi/kecemasan mahasiswa ({ev.K} kelas ordinal: {', '.join(ev.LABEL_NAMES)}). **Bukan diagnosis.**
+
+## Data
+- Dataset: `indonesia_kesehatan_mental_gen_z_akademik_enriched_2026.csv` (Kaggle), 10.000 baris. SHA-256: `{meta['dataset_sha256'][:16]}...`
+- Cara pembuatan: **kemungkinan sintetis / diperkaya model bahasa** (ada kolom CoT dan `posterior_confidence`). Konfirmasi dari deskripsi dan lisensi Kaggle.
+- Split resmi tim: 80/20 stratified (train {summary['n_train']}, test {summary['n_test']}), `RANDOM_STATE={config.RANDOM_STATE}`, 5-fold CV dari `cv_manifest.json`. Test set dipakai sekali untuk skor akhir (lihat `test_usage_log.json`).
+- Distribusi kelas train: {summary['class_counts_train']}
+- Fitur ({len(meta['columns'])}): {', '.join(meta['columns'])}
+
+### Kolom dibuang
+{dropped}
+
+### Kolom khusus eksperimen (bukan input model)
+{exp_only}
+
+## Model
+Pipeline scikit-learn `prep` (imputasi, OneHotEncoder) + `clf` (XGBoost `multi:softprob`, sample weight balanced). Hyper-parameter dari Tahap 6 (`best_params_xgb.json`).
+Pembanding: Random Forest. Pemilihan model dilakukan dari CV (XGBoost macro-F1 {cvx[0]:.3f} +/- {cvx[1]:.3f}; RF {cvr[0]:.3f} +/- {cvr[1]:.3f}), bukan dari test set.
+Ambang kelas '{ev.LABEL_NAMES[ev.HI]}': {meta['decision']['high_risk_threshold']} (None = argmax biasa; dipilih dari prediksi out-of-fold dengan target recall {summary['high_recall_target']}).
+Versi pustaka: {meta['versions']}
+
+## Kinerja
+{perf}
+
+Salah tebak test: {summary['n_errors']} dari {summary['n_test']}; jarak kelas salah tebak: {summary['error_distance']} (0 = benar).
+Fitur terpenting (permutation importance, out-of-fold, train): {top}.
+Selisih macro-F1 maksimum antar subkelompok (n >= 30): {({k: round(v, 3) for k, v in gap.items()})}
+
+## Keterbatasan
+{chr(10).join('- ' + s for s in meta['limitations'])}
+- Probabilitas belum dikalibrasi: tampilkan sebagai "tingkat keyakinan model", bukan peluang pasti.
+
+## Penggunaan yang tidak disarankan
+Keputusan akademik, seleksi, sanksi, atau penilaian pribadi seseorang oleh pihak lain.
+"""
+
+
+def run_export(verbose: bool = True) -> dict:
+    summary = json.loads((ev.EVAL_DIR / "summary.json").read_text(encoding="utf-8"))
+    explain_out = json.loads((ev.EVAL_DIR / "explain_summary.json").read_text(encoding="utf-8"))
+    X, y, _, _ = ev.load_train_data()
+    pipe = joblib.load(XGB_PATH)
+    split = json.loads(ev.SPLIT_PATH.read_text(encoding="utf-8"))
+    cvm = json.loads(ev.CV_PATH.read_text(encoding="utf-8"))
+    thr = summary["threshold"]
+
+    perm = explain_out["permutation_oof"]
+    top10_raw = dict(sorted(perm.items(), key=lambda kv: kv[1], reverse=True)[:10])
+    versions = {"python": platform.python_version(), "scikit-learn": sklearn.__version__,
+                "xgboost": xgboost.__version__, "pandas": pd.__version__,
+                "numpy": np.__version__, "joblib": joblib.__version__}
+    t = summary["test"]
+    meta = {
+        "model_name": "mindcare_xgboost", "version": MODEL_VERSION, "trained_at": date.today().isoformat(),
+        "random_state": config.RANDOM_STATE, "target_column": config.TARGET_COL,
+        "label_names": ev.LABEL_NAMES, "label_map": config.LABEL_MAP,
+        "decision": {"high_risk_threshold": thr, "high_risk_label": ev.LABEL_NAMES[ev.HI]},
+        "columns": list(features.FEATURE_ORDER), "features": _feature_specs(X),
+        "categories": {c: list(features.CATEGORY_VALUES[c]) for c in features.CAT_COLS},
+        "metrics_test": {"xgboost": t["xgboost"], "xgboost_argmax": t["xgboost_argmax"], "random_forest": t["random_forest"]},
+        "top10_features": [{"feature": k, "display": DISPLAY[k], "importance": round(float(v), 4)} for k, v in top10_raw.items()],
+        "top10_method": "permutation importance (drop in macro-F1), out-of-fold on TRAIN with the team CV folds",
+        "top10_features_raw": top10_raw,
+        "subgroup_max_macro_f1_gap": max(summary["subgroup_gap"].values()) if summary["subgroup_gap"] else None,
+        "dataset_sha256": split["dataset_sha256"], "split_sha256": cvm.get("split_sha256"),
+        "versions": versions, "limitations": LIMITATIONS,
+    }
+    out_meta = {k: v for k, v in meta.items() if k != "top10_features_raw"}
+    art = ev.ARTIFACT_DIR
+    _dump_json(out_meta, art / "metadata.json")
+    _dump_json({"label_names": ev.LABEL_NAMES}, art / "label_map.json")
+    _dump_json(
+        {"versions": versions, "columns": out_meta["columns"], "label_names": ev.LABEL_NAMES,
+         "categories": out_meta["categories"],
+         "metrics_test": {"xgboost": t["xgboost"], "random_forest": t["random_forest"]},
+         "top10_features": [{"feature": f["feature"], "importance": f["importance"]} for f in out_meta["top10_features"]]},
+        art / "handoff.json",
+    )
+    _dump_json({"tolerance": 0.001, "samples": _sample_inputs(pipe, X, y, thr)}, art / "sample_inputs.json")
+    (art / "requirements_model.txt").write_text(
+        "\n".join(f"{p}=={versions[p]}" for p in ["scikit-learn", "xgboost", "pandas", "numpy", "joblib"])
+        + f"\n# python {versions['python']}; versions must match EXACTLY in the backend/Docker image\n",
+        encoding="utf-8",
+    )
+    (art / "MODEL_CARD.md").write_text(_model_card(meta, summary), encoding="utf-8")
+    pipe.named_steps["clf"].save_model(str(art / "mindcare_xgboost_model.json"))  # optional backup
+    if verbose:
+        print("artifacts:", sorted(p.name for p in art.iterdir()))
+    return out_meta
+
+
 def main(argv: list[str]) -> None:
     step = argv[1] if len(argv) > 1 else "all"
     if step in ("evaluate", "all"):
         run_evaluation()
     if step in ("explain", "all"):
         run_explain()
+    if step in ("export", "all"):
+        run_export()
 
 
 if __name__ == "__main__":

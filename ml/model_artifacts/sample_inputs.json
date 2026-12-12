@@ -1,0 +1,125 @@
+{
+  "tolerance": 0.001,
+  "samples": [
+    {
+      "note": "fixture for class Minimal (median-confidence correct TRAIN row)",
+      "input": {
+        "semester_studi": 3,
+        "indeks_prestasi_kumulatif_ipk": 3.45,
+        "beban_sks_semester_ini": 24,
+        "durasi_layar_harian_jam": 7.3,
+        "durasi_tidur_harian_jam": 6.9,
+        "pengeluaran_bulanan_total_idr": 4300000,
+        "skor_tekanan_finansial": 2,
+        "skor_kecemasan_akademik": 3,
+        "skor_tekanan_masa_depan_karir": 3,
+        "skor_kesepian_dan_isolasi_sosial": 1,
+        "frekuensi_keluhan_somatik_mingguan": 0,
+        "jenjang_dan_rumpun_studi": "Hukum",
+        "golongan_ukt": "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+        "kondisi_tempat_tinggal": "Kontrakan Bersama Teman",
+        "aktivitas_pekerjaan_sampingan": "Tidak Bekerja / Fokus Kuliah"
+      },
+      "expected": {
+        "risk_index": 0,
+        "risk_level": "Minimal",
+        "probabilities": {
+          "Minimal": 0.9959,
+          "Ringan": 0.0041,
+          "Sedang": 0.0,
+          "Berat / Kritis": 0.0
+        }
+      }
+    },
+    {
+      "note": "fixture for class Ringan (median-confidence correct TRAIN row)",
+      "input": {
+        "semester_studi": 11,
+        "indeks_prestasi_kumulatif_ipk": 3.84,
+        "beban_sks_semester_ini": 12,
+        "durasi_layar_harian_jam": 10.9,
+        "durasi_tidur_harian_jam": 6.2,
+        "pengeluaran_bulanan_total_idr": 800000,
+        "skor_tekanan_finansial": 3,
+        "skor_kecemasan_akademik": 2,
+        "skor_tekanan_masa_depan_karir": 2,
+        "skor_kesepian_dan_isolasi_sosial": 1,
+        "frekuensi_keluhan_somatik_mingguan": 2,
+        "jenjang_dan_rumpun_studi": "Ilmu Komputer & IT",
+        "golongan_ukt": "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+        "kondisi_tempat_tinggal": "Tinggal Bersama Orang Tua",
+        "aktivitas_pekerjaan_sampingan": "Tidak Bekerja / Fokus Kuliah"
+      },
+      "expected": {
+        "risk_index": 1,
+        "risk_level": "Ringan",
+        "probabilities": {
+          "Minimal": 0.0209,
+          "Ringan": 0.979,
+          "Sedang": 0.0,
+          "Berat / Kritis": 0.0
+        }
+      }
+    },
+    {
+      "note": "fixture for class Sedang (median-confidence correct TRAIN row)",
+      "input": {
+        "semester_studi": 4,
+        "indeks_prestasi_kumulatif_ipk": 2.81,
+        "beban_sks_semester_ini": 16,
+        "durasi_layar_harian_jam": 13.8,
+        "durasi_tidur_harian_jam": 6.6,
+        "pengeluaran_bulanan_total_idr": 4700000,
+        "skor_tekanan_finansial": 3,
+        "skor_kecemasan_akademik": 5,
+        "skor_tekanan_masa_depan_karir": 2,
+        "skor_kesepian_dan_isolasi_sosial": 2,
+        "frekuensi_keluhan_somatik_mingguan": 2,
+        "jenjang_dan_rumpun_studi": "Ilmu Sosial & Politik",
+        "golongan_ukt": "UKT Golongan 5-6 (Rp 5jt - 8jt)",
+        "kondisi_tempat_tinggal": "Kost Sendiri",
+        "aktivitas_pekerjaan_sampingan": "Tidak Bekerja / Fokus Kuliah"
+      },
+      "expected": {
+        "risk_index": 2,
+        "risk_level": "Sedang",
+        "probabilities": {
+          "Minimal": 0.0,
+          "Ringan": 0.0035,
+          "Sedang": 0.9965,
+          "Berat / Kritis": 0.0
+        }
+      }
+    },
+    {
+      "note": "fixture for class Berat / Kritis (median-confidence correct TRAIN row)",
+      "input": {
+        "semester_studi": 9,
+        "indeks_prestasi_kumulatif_ipk": 3.54,
+        "beban_sks_semester_ini": 10,
+        "durasi_layar_harian_jam": 10.6,
+        "durasi_tidur_harian_jam": 3.5,
+        "pengeluaran_bulanan_total_idr": 2050000,
+        "skor_tekanan_finansial": 3,
+        "skor_kecemasan_akademik": 4,
+        "skor_tekanan_masa_depan_karir": 3,
+        "skor_kesepian_dan_isolasi_sosial": 5,
+        "frekuensi_keluhan_somatik_mingguan": 4,
+        "jenjang_dan_rumpun_studi": "Ilmu Komputer & IT",
+        "golongan_ukt": "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+        "kondisi_tempat_tinggal": "Kost Sendiri",
+        "aktivitas_pekerjaan_sampingan": "Tidak Bekerja / Fokus Kuliah"
+      },
+      "expected": {
+        "risk_index": 3,
+        "risk_level": "Berat / Kritis",
+        "probabilities": {
+          "Minimal": 0.0,
+          "Ringan": 0.0,
+          "Sedang": 0.0016,
+          "Berat / Kritis": 0.9984
+        }
+      }
+    }
+  ]
+}

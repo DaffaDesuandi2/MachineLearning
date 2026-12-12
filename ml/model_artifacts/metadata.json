@@ -1,0 +1,335 @@
+{
+  "model_name": "mindcare_xgboost",
+  "version": "1.0.0",
+  "trained_at": "2026-12-12",
+  "random_state": 42,
+  "target_column": "kategori_keparahan_depresi_kecemasan",
+  "label_names": [
+    "Minimal",
+    "Ringan",
+    "Sedang",
+    "Berat / Kritis"
+  ],
+  "label_map": {
+    "Minimal": 0,
+    "Ringan": 1,
+    "Sedang": 2,
+    "Berat / Kritis": 3
+  },
+  "decision": {
+    "high_risk_threshold": null,
+    "high_risk_label": "Berat / Kritis"
+  },
+  "columns": [
+    "semester_studi",
+    "indeks_prestasi_kumulatif_ipk",
+    "beban_sks_semester_ini",
+    "durasi_layar_harian_jam",
+    "durasi_tidur_harian_jam",
+    "pengeluaran_bulanan_total_idr",
+    "skor_tekanan_finansial",
+    "skor_kecemasan_akademik",
+    "skor_tekanan_masa_depan_karir",
+    "skor_kesepian_dan_isolasi_sosial",
+    "frekuensi_keluhan_somatik_mingguan",
+    "jenjang_dan_rumpun_studi",
+    "golongan_ukt",
+    "kondisi_tempat_tinggal",
+    "aktivitas_pekerjaan_sampingan"
+  ],
+  "features": [
+    {
+      "name": "semester_studi",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 1,
+      "max": 13,
+      "unit": "semester",
+      "display": "Semester Studi"
+    },
+    {
+      "name": "indeks_prestasi_kumulatif_ipk",
+      "type": "numeric",
+      "dtype": "float",
+      "min": 1.8,
+      "max": 4.0,
+      "unit": "IPK (0-4 scale)",
+      "display": "Indeks Prestasi Kumulatif (IPK)"
+    },
+    {
+      "name": "beban_sks_semester_ini",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 6,
+      "max": 24,
+      "unit": "SKS",
+      "display": "Beban SKS Semester Ini"
+    },
+    {
+      "name": "durasi_layar_harian_jam",
+      "type": "numeric",
+      "dtype": "float",
+      "min": 3.0,
+      "max": 16.0,
+      "unit": "hours/day",
+      "display": "Durasi Layar Harian (Jam)"
+    },
+    {
+      "name": "durasi_tidur_harian_jam",
+      "type": "numeric",
+      "dtype": "float",
+      "min": 2.5,
+      "max": 9.5,
+      "unit": "hours/day",
+      "display": "Durasi Tidur Harian (Jam)"
+    },
+    {
+      "name": "pengeluaran_bulanan_total_idr",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 800000,
+      "max": 7500000,
+      "unit": "IDR/month",
+      "display": "Pengeluaran Bulanan Total (IDR)"
+    },
+    {
+      "name": "skor_tekanan_finansial",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 1,
+      "max": 5,
+      "unit": "Likert 1-5",
+      "display": "Skor Tekanan Finansial"
+    },
+    {
+      "name": "skor_kecemasan_akademik",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 1,
+      "max": 5,
+      "unit": "Likert 1-5",
+      "display": "Skor Kecemasan Akademik"
+    },
+    {
+      "name": "skor_tekanan_masa_depan_karir",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 1,
+      "max": 5,
+      "unit": "Likert 1-5",
+      "display": "Skor Tekanan Masa Depan & Karier"
+    },
+    {
+      "name": "skor_kesepian_dan_isolasi_sosial",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 1,
+      "max": 5,
+      "unit": "Likert 1-5",
+      "display": "Skor Kesepian & Isolasi Sosial"
+    },
+    {
+      "name": "frekuensi_keluhan_somatik_mingguan",
+      "type": "numeric",
+      "dtype": "int",
+      "min": 0,
+      "max": 7,
+      "unit": "days/week",
+      "display": "Frekuensi Keluhan Somatik Mingguan"
+    },
+    {
+      "name": "jenjang_dan_rumpun_studi",
+      "type": "categorical",
+      "values": [
+        "Ekonomi & Bisnis",
+        "Hukum",
+        "Ilmu Komputer & IT",
+        "Ilmu Sosial & Politik",
+        "Kedokteran & Kesehatan",
+        "MIPA & Sains Murni",
+        "Pendidikan & Keguruan",
+        "Sastra & Seni Desain",
+        "Teknik & Rekayasa"
+      ],
+      "display": "Jenjang & Rumpun Studi"
+    },
+    {
+      "name": "golongan_ukt",
+      "type": "categorical",
+      "values": [
+        "Penerima Beasiswa KIP-Kuliah / Penuh",
+        "UKT Golongan 1-2 (Rp 500rb - 1jt)",
+        "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+        "UKT Golongan 5-6 (Rp 5jt - 8jt)",
+        "UKT Golongan 7-8 (> Rp 9jt)"
+      ],
+      "display": "Golongan UKT"
+    },
+    {
+      "name": "kondisi_tempat_tinggal",
+      "type": "categorical",
+      "values": [
+        "Asrama Mahasiswa",
+        "Kontrakan Bersama Teman",
+        "Kost Sendiri",
+        "Rumah Saudara/Kerabat",
+        "Tinggal Bersama Orang Tua"
+      ],
+      "display": "Kondisi Tempat Tinggal"
+    },
+    {
+      "name": "aktivitas_pekerjaan_sampingan",
+      "type": "categorical",
+      "values": [
+        "Freelance / Desain / Coding",
+        "Kerja Part-Time F&B / Ritel",
+        "Ojek Online / Kurir Logistik",
+        "Tidak Bekerja / Fokus Kuliah",
+        "Usaha Online / Jualan Medsos"
+      ],
+      "display": "Aktivitas Pekerjaan Sampingan"
+    }
+  ],
+  "categories": {
+    "jenjang_dan_rumpun_studi": [
+      "Ekonomi & Bisnis",
+      "Hukum",
+      "Ilmu Komputer & IT",
+      "Ilmu Sosial & Politik",
+      "Kedokteran & Kesehatan",
+      "MIPA & Sains Murni",
+      "Pendidikan & Keguruan",
+      "Sastra & Seni Desain",
+      "Teknik & Rekayasa"
+    ],
+    "golongan_ukt": [
+      "Penerima Beasiswa KIP-Kuliah / Penuh",
+      "UKT Golongan 1-2 (Rp 500rb - 1jt)",
+      "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+      "UKT Golongan 5-6 (Rp 5jt - 8jt)",
+      "UKT Golongan 7-8 (> Rp 9jt)"
+    ],
+    "kondisi_tempat_tinggal": [
+      "Asrama Mahasiswa",
+      "Kontrakan Bersama Teman",
+      "Kost Sendiri",
+      "Rumah Saudara/Kerabat",
+      "Tinggal Bersama Orang Tua"
+    ],
+    "aktivitas_pekerjaan_sampingan": [
+      "Freelance / Desain / Coding",
+      "Kerja Part-Time F&B / Ritel",
+      "Ojek Online / Kurir Logistik",
+      "Tidak Bekerja / Fokus Kuliah",
+      "Usaha Online / Jualan Medsos"
+    ]
+  },
+  "metrics_test": {
+    "xgboost": {
+      "accuracy": 0.956,
+      "macro_f1": 0.9494155318550936,
+      "weighted_f1": 0.9562738807536761,
+      "balanced_accuracy": 0.9614738719715867,
+      "qwk": 0.9683314260214915,
+      "recall_high": 0.975609756097561,
+      "precision_high": 0.9302325581395349,
+      "roc_auc_ovr": 0.9975343165598078,
+      "log_loss": 0.11583076417446136,
+      "brier": 0.0685058109038956
+    },
+    "xgboost_argmax": {
+      "accuracy": 0.956,
+      "macro_f1": 0.9494155318550936,
+      "weighted_f1": 0.9562738807536761,
+      "balanced_accuracy": 0.9614738719715867,
+      "qwk": 0.9683314260214915,
+      "recall_high": 0.975609756097561,
+      "precision_high": 0.9302325581395349,
+      "roc_auc_ovr": 0.9975343165598078,
+      "log_loss": 0.11583076417446136,
+      "brier": 0.0685058109038956
+    },
+    "random_forest": {
+      "accuracy": 0.9175,
+      "macro_f1": 0.8987742298059227,
+      "weighted_f1": 0.9171552386938113,
+      "balanced_accuracy": 0.8924669598351489,
+      "qwk": 0.938288920056101,
+      "recall_high": 0.8083623693379791,
+      "precision_high": 0.9547325102880658,
+      "roc_auc_ovr": 0.9917272949846714,
+      "log_loss": 0.23314535361382094,
+      "brier": 0.12941128283762338
+    }
+  },
+  "top10_features": [
+    {
+      "feature": "frekuensi_keluhan_somatik_mingguan",
+      "display": "Frekuensi Keluhan Somatik Mingguan",
+      "importance": 0.3695
+    },
+    {
+      "feature": "skor_kecemasan_akademik",
+      "display": "Skor Kecemasan Akademik",
+      "importance": 0.3025
+    },
+    {
+      "feature": "golongan_ukt",
+      "display": "Golongan UKT",
+      "importance": 0.1568
+    },
+    {
+      "feature": "durasi_tidur_harian_jam",
+      "display": "Durasi Tidur Harian (Jam)",
+      "importance": 0.1371
+    },
+    {
+      "feature": "skor_kesepian_dan_isolasi_sosial",
+      "display": "Skor Kesepian & Isolasi Sosial",
+      "importance": 0.1165
+    },
+    {
+      "feature": "skor_tekanan_finansial",
+      "display": "Skor Tekanan Finansial",
+      "importance": 0.0649
+    },
+    {
+      "feature": "skor_tekanan_masa_depan_karir",
+      "display": "Skor Tekanan Masa Depan & Karier",
+      "importance": 0.0636
+    },
+    {
+      "feature": "beban_sks_semester_ini",
+      "display": "Beban SKS Semester Ini",
+      "importance": 0.0466
+    },
+    {
+      "feature": "semester_studi",
+      "display": "Semester Studi",
+      "importance": 0.0025
+    },
+    {
+      "feature": "kondisi_tempat_tinggal",
+      "display": "Kondisi Tempat Tinggal",
+      "importance": 0.0006
+    }
+  ],
+  "top10_method": "permutation importance (drop in macro-F1), out-of-fold on TRAIN with the team CV folds",
+  "subgroup_max_macro_f1_gap": 0.13246328224776505,
+  "dataset_sha256": "03b7fd495bbdcdd91e166148c51d1fa5debc003bc746a31cd2da885dd3929098",
+  "split_sha256": "258a468cfd2f5f3364dd7481f6eb95fa95c86519bb94c6d32e67067a0c411619",
+  "versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "limitations": [
+    "Model berfungsi sebagai alat skrining awal dan bukan diagnosis klinis.",
+    "Data pelatihan bukan data klinis dan kemungkinan sintetis/diperkaya model bahasa; skor tinggi bukan akurasi klinis.",
+    "Model belum divalidasi pada mahasiswa nyata dan dapat berkinerja berbeda antar kelompok.",
+    "Faktor yang ditampilkan menunjukkan keterkaitan dalam model, bukan hubungan sebab-akibat."
+  ]
+}

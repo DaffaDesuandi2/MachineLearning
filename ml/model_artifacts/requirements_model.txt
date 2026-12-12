@@ -1,0 +1,6 @@
+scikit-learn==1.9.1
+xgboost==3.4.1
+pandas==3.0.6
+numpy==2.5.4
+joblib==1.6.0
+# python 3.12.3; versions must match EXACTLY in the backend/Docker image

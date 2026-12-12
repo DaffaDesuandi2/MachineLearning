@@ -1,0 +1,135 @@
+{
+  "versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "columns": [
+    "semester_studi",
+    "indeks_prestasi_kumulatif_ipk",
+    "beban_sks_semester_ini",
+    "durasi_layar_harian_jam",
+    "durasi_tidur_harian_jam",
+    "pengeluaran_bulanan_total_idr",
+    "skor_tekanan_finansial",
+    "skor_kecemasan_akademik",
+    "skor_tekanan_masa_depan_karir",
+    "skor_kesepian_dan_isolasi_sosial",
+    "frekuensi_keluhan_somatik_mingguan",
+    "jenjang_dan_rumpun_studi",
+    "golongan_ukt",
+    "kondisi_tempat_tinggal",
+    "aktivitas_pekerjaan_sampingan"
+  ],
+  "label_names": [
+    "Minimal",
+    "Ringan",
+    "Sedang",
+    "Berat / Kritis"
+  ],
+  "categories": {
+    "jenjang_dan_rumpun_studi": [
+      "Ekonomi & Bisnis",
+      "Hukum",
+      "Ilmu Komputer & IT",
+      "Ilmu Sosial & Politik",
+      "Kedokteran & Kesehatan",
+      "MIPA & Sains Murni",
+      "Pendidikan & Keguruan",
+      "Sastra & Seni Desain",
+      "Teknik & Rekayasa"
+    ],
+    "golongan_ukt": [
+      "Penerima Beasiswa KIP-Kuliah / Penuh",
+      "UKT Golongan 1-2 (Rp 500rb - 1jt)",
+      "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+      "UKT Golongan 5-6 (Rp 5jt - 8jt)",
+      "UKT Golongan 7-8 (> Rp 9jt)"
+    ],
+    "kondisi_tempat_tinggal": [
+      "Asrama Mahasiswa",
+      "Kontrakan Bersama Teman",
+      "Kost Sendiri",
+      "Rumah Saudara/Kerabat",
+      "Tinggal Bersama Orang Tua"
+    ],
+    "aktivitas_pekerjaan_sampingan": [
+      "Freelance / Desain / Coding",
+      "Kerja Part-Time F&B / Ritel",
+      "Ojek Online / Kurir Logistik",
+      "Tidak Bekerja / Fokus Kuliah",
+      "Usaha Online / Jualan Medsos"
+    ]
+  },
+  "metrics_test": {
+    "xgboost": {
+      "accuracy": 0.956,
+      "macro_f1": 0.9494155318550936,
+      "weighted_f1": 0.9562738807536761,
+      "balanced_accuracy": 0.9614738719715867,
+      "qwk": 0.9683314260214915,
+      "recall_high": 0.975609756097561,
+      "precision_high": 0.9302325581395349,
+      "roc_auc_ovr": 0.9975343165598078,
+      "log_loss": 0.11583076417446136,
+      "brier": 0.0685058109038956
+    },
+    "random_forest": {
+      "accuracy": 0.9175,
+      "macro_f1": 0.8987742298059227,
+      "weighted_f1": 0.9171552386938113,
+      "balanced_accuracy": 0.8924669598351489,
+      "qwk": 0.938288920056101,
+      "recall_high": 0.8083623693379791,
+      "precision_high": 0.9547325102880658,
+      "roc_auc_ovr": 0.9917272949846714,
+      "log_loss": 0.23314535361382094,
+      "brier": 0.12941128283762338
+    }
+  },
+  "top10_features": [
+    {
+      "feature": "frekuensi_keluhan_somatik_mingguan",
+      "importance": 0.3695
+    },
+    {
+      "feature": "skor_kecemasan_akademik",
+      "importance": 0.3025
+    },
+    {
+      "feature": "golongan_ukt",
+      "importance": 0.1568
+    },
+    {
+      "feature": "durasi_tidur_harian_jam",
+      "importance": 0.1371
+    },
+    {
+      "feature": "skor_kesepian_dan_isolasi_sosial",
+      "importance": 0.1165
+    },
+    {
+      "feature": "skor_tekanan_finansial",
+      "importance": 0.0649
+    },
+    {
+      "feature": "skor_tekanan_masa_depan_karir",
+      "importance": 0.0636
+    },
+    {
+      "feature": "beban_sks_semester_ini",
+      "importance": 0.0466
+    },
+    {
+      "feature": "semester_studi",
+      "importance": 0.0025
+    },
+    {
+      "feature": "kondisi_tempat_tinggal",
+      "importance": 0.0006
+    }
+  ]
+}
