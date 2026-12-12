@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --bg-page: #faf8f5;
+  --bg-surface: #f2efe9;
+  --bg-card: #ffffff;
+  --text-main: #1c2526;
+  --text-body: #3e4a4c;
+  --text-muted: #596567;
+  --border-soft: #e2ddd5;
+  --border-strong: #c8c1b6;
+  --accent: #0f6e65;
+  --accent-hover: #0b5750;
+  --accent-soft: #e6f2f0;
+}
+
+@layer base {
+  html {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.mc-h1 {
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mc-h2 {
+  font-size: clamp(1.3rem, 2.3vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  color: var(--text-main);
+}
+
+.mc-skip {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 60;
+  border-radius: 6px;
+  background: var(--text-main);
+  color: #ffffff;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mc-skip:focus {
+  top: 12px;
+}
+
+.mc-focus:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.mc-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+
+.mc-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.mc-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.mc-btn-secondary:hover {
+  background-color: var(--bg-surface);
+  border-color: var(--text-main);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-btn-primary,
+  .mc-btn-secondary {
+    transition: none;
+  }
+}
