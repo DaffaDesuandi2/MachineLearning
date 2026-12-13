@@ -132,3 +132,16 @@
     transition: none;
   }
 }
+
+/* Cetak ringkasan saja; navigasi dan kontrol UI tidak diperlukan di kertas. */
+@media print {
+  body { background: #fff; }
+  body:has(.mc-result-print) #main-content { max-width: none; padding: 0; }
+  body:has(.mc-result-print) #root > div > header,
+  body:has(.mc-result-print) #root > div > footer,
+  body:has(.mc-result-print) .mc-skip,
+  .mc-no-print { display: none !important; }
+  .mc-result-print { padding: 0; }
+  .mc-result-print section { break-inside: avoid; }
+  .mc-result-print { print-color-adjust: exact; }
+}

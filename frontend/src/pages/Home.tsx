@@ -8,13 +8,11 @@ export function Home() {
       <section className="grid gap-8 py-8 sm:py-12 lg:grid-cols-[7fr_5fr] lg:items-start lg:gap-12">
         <div>
           <h1 className="mc-h1">
-            Cek beban akademik dan kondisi mentalmu secara anonim
+            Eksplorasi model ML untuk beban akademik dan kesehatan mental
           </h1>
 
           <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--text-body)] sm:text-[17px]">
-            MindCare membantu mahasiswa mengenali tingkat risiko stres, kecemasan, dan gejala
-            depresi melalui 15 pertanyaan seputar studi, tidur, pengeluaran, dan keluhan
-            fisik mingguan.
+            MindCare adalah prototipe edukatif yang mendemonstrasikan klasifikasi label dataset melalui 15 pertanyaan tentang studi, tidur, pengeluaran, dan keluhan fisik. Gunakan profil fiktif; model belum tervalidasi secara klinis.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -54,7 +52,7 @@ export function Home() {
             <div className="pt-3">
               <dt className="font-medium text-[var(--text-muted)]">Penyimpanan data</dt>
               <dd className="mt-1 font-semibold text-[var(--text-main)]">
-                Tidak ada login, tidak disimpan di server maupun localStorage
+                Tanpa akun dan database jawaban; lihat kebijakan privasi untuk log teknis.
               </dd>
             </div>
           </dl>
@@ -74,11 +72,10 @@ export function Home() {
         <dl className="divide-y divide-[var(--border-soft)] border-t border-[var(--border-soft)] md:border-t-0">
           <div className="py-4 md:pt-0">
             <dt className="text-base font-semibold text-[var(--text-main)]">
-              Tingkat risiko dan distribusi keyakinan model
+              Kategori keluaran dan distribusi skor model
             </dt>
             <dd className="mt-1 text-sm leading-relaxed text-[var(--text-body)]">
-              Menampilkan salah satu dari empat tingkat risiko beserta persentase keyakinan
-              model pada tiap kelas, bukan pernyataan kepastian medis.
+              Menampilkan satu dari empat label dataset beserta skor model pada tiap kelas, bukan probabilitas medis yang terkalibrasi.
             </dd>
           </div>
           <div className="py-4">
@@ -111,7 +108,7 @@ export function Home() {
                 Privasi dan batasan model dijelaskan terbuka
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[var(--text-body)]">
-                Kamu bisa memeriksa cara data diproses tanpa penyimpanan serta melihat metrik
+                Kamu bisa memeriksa cara data diproses dan batasan privasi serta melihat metrik
                 dan keterbatasan model sebelum menggunakan aplikasi.
               </p>
             </div>

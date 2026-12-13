@@ -178,7 +178,7 @@ export function Layout() {
             <p className="text-base font-bold text-[var(--text-main)]">MindCare</p>
             <Disclaimer compact />
             <p className="text-xs text-[var(--text-muted)]">
-              Aplikasi skrining anonim tanpa akun dan tanpa penyimpanan jawaban.
+              Prototipe edukatif tanpa akun; lihat halaman Privasi untuk batasan penyimpanan dan log.
             </p>
           </div>
 
