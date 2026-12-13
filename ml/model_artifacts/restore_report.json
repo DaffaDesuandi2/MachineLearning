@@ -1,0 +1,39 @@
+{
+  "method": "original JSON booster + preprocessor fitted on official training rows",
+  "train_rows": 8000,
+  "encoded_features": 35,
+  "sample_count": 4,
+  "max_sample_probability_error": 4.7954082489032324e-05,
+  "sample_tolerance": 0.001,
+  "versions": {
+    "python": "3.13.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0"
+  },
+  "original_versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "version_mismatches": {
+    "python": [
+      "3.12.3",
+      "3.13.0"
+    ],
+    "pandas": [
+      "3.0.6",
+      "3.1.2"
+    ],
+    "numpy": [
+      "2.5.4",
+      "2.5.5"
+    ]
+  },
+  "test_scoring_performed": false
+}
