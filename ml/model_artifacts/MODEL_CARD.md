@@ -21,7 +21,7 @@ Skrining awal edukatif tingkat keparahan depresi/kecemasan mahasiswa (4 kelas or
 - `posterior_confidence`: Generation artifact; a student cannot supply it.
 - `penalaran_psikologis_cot`: LEAKAGE: the final label is quoted verbatim.
 - `teks_refleksi_kondisi_mental`: Templated/synthetic text; generator output, not a screening input.
-- `status_perguruan_tinggi`: removal costs 0.0023 macro-F1, proxy
+- `status_perguruan_tinggi`: **not used as a model feature** (absent from `FEATURE_ORDER`; listed in `DROPPED_COLS`). Removing it costs 0.0023 macro-F1 (F16 vs F16mPT, see `docs/tahap2_redo.md`) and it is a socio-economic proxy, so it was dropped (Tahap 6).
 - `provinsi_domisili_kampus`: 38 levels; F17p gives +0.0016 macro-F1 over F16 (fails the >= 0.01 rule and the > 1 fold SD rule) -> experiment-only.
 - `akses_layanan_konseling`: F17 gives -0.0006 macro-F1 vs F16 (fails the rule) -> experiment-only until approved.
 - `kategori_keparahan_depresi_kecemasan`: Target column (ordinal, LABEL_MAP).
@@ -42,7 +42,7 @@ Skrining awal edukatif tingkat keparahan depresi/kecemasan mahasiswa (4 kelas or
 ## Model
 Pipeline scikit-learn `prep` (imputasi, OneHotEncoder) + `clf` (XGBoost `multi:softprob`, sample weight balanced). Hyper-parameter dari Tahap 6 (`best_params_xgb.json`).
 Pembanding: Random Forest. Pemilihan model dilakukan dari CV (XGBoost macro-F1 0.937 +/- 0.010; RF 0.892 +/- 0.013), bukan dari test set.
-Ambang kelas 'Berat / Kritis': None (None = argmax biasa; dipilih dari prediksi out-of-fold dengan target recall 0.85).
+Ambang kelas 'Berat / Kritis': None. Ambang dipilih dari prediksi out-of-fold dengan target recall 0.85, dan nilai terbaik yang terpilih adalah 0.5. Karena ambang >= 0.5 tidak pernah mengubah keputusan argmax, yang dipakai adalah aturan argmax bawaan (None).
 Versi pustaka: {'python': '3.12.3', 'scikit-learn': '1.9.1', 'xgboost': '3.4.1', 'pandas': '3.0.6', 'numpy': '2.5.4', 'joblib': '1.6.0'}
 
 ## Kinerja
@@ -67,6 +67,8 @@ Selisih macro-F1 maksimum antar subkelompok (n >= 30): {'provinsi_domisili_kampu
 - Model belum divalidasi pada mahasiswa nyata dan dapat berkinerja berbeda antar kelompok.
 - Faktor yang ditampilkan menunjukkan keterkaitan dalam model, bukan hubungan sebab-akibat.
 - Probabilitas belum dikalibrasi: tampilkan sebagai "tingkat keyakinan model", bukan peluang pasti.
+- Selisih provinsi: Pada test set terkunci, macro-F1 berbeda 0.132 antara provinsi terbaik dan terburuk, tetapi setiap provinsi hanya memiliki 40 hingga 70 baris. Pemeriksaan lanjutan pada training set (prediksi out-of-fold, sekitar 200 baris per provinsi) menghasilkan selisih 0.082. Uji permutasi (1000 kali pengacakan) memberikan p = 0.49, sehingga selisih tersebut konsisten dengan noise pengambilan sampel acak dan tidak ditemukan efek provinsi. Provinsi terlemah berbeda pada kedua pemeriksaan (test: DI Yogyakarta, Papua Tengah, Bali; train: Jambi, Kalimantan Utara, Papua Barat Daya). Recall untuk kelas 'Berat / Kritis' sedikit di bawah 0.85 di Jambi (0.833), Kalimantan Utara (0.844) dan Papua Barat Daya (0.846), dengan selang kepercayaan lebar yang mencakup 0.85. Provinsi bukan input model. Hasil per provinsi tetap harus dibaca dengan hati-hati karena ukuran kelompok yang kecil.
+- Pemeriksaan kedalaman: Pencarian XGBoost diulang dengan max_depth 1 hingga 8. CV macro-F1 terbaik adalah 0.9397 dibandingkan 0.9376 sebelumnya (selisih +0.002, dalam simpangan baku fold sekitar 0.011), sehingga model final dipertahankan. Kedalaman terbaik berpindah ke tepi rentang baru (8), yang menunjukkan skor datar di berbagai kedalaman, sehingga rentang tidak diperluas lebih jauh.
 
 ## Penggunaan yang tidak disarankan
 Keputusan akademik, seleksi, sanksi, atau penilaian pribadi seseorang oleh pihak lain.
