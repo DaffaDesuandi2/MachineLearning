@@ -1,0 +1,275 @@
+{
+  "status": "prototype_only_label_provenance_unverified",
+  "dataset_sha256": "03b7fd495bbdcdd91e166148c51d1fa5debc003bc746a31cd2da885dd3929098",
+  "fit_scope": "train_only_demo_not_for_cv_reuse",
+  "raw_features": [
+    "semester_studi",
+    "indeks_prestasi_kumulatif_ipk",
+    "beban_sks_semester_ini",
+    "durasi_layar_harian_jam",
+    "durasi_tidur_harian_jam",
+    "pengeluaran_bulanan_total_idr",
+    "skor_tekanan_finansial",
+    "skor_kecemasan_akademik",
+    "skor_tekanan_masa_depan_karir",
+    "skor_kesepian_dan_isolasi_sosial",
+    "frekuensi_keluhan_somatik_mingguan",
+    "jenjang_dan_rumpun_studi",
+    "status_perguruan_tinggi",
+    "golongan_ukt",
+    "kondisi_tempat_tinggal",
+    "aktivitas_pekerjaan_sampingan"
+  ],
+  "context_features": [
+    "semester_studi",
+    "indeks_prestasi_kumulatif_ipk",
+    "beban_sks_semester_ini",
+    "durasi_layar_harian_jam",
+    "durasi_tidur_harian_jam",
+    "pengeluaran_bulanan_total_idr",
+    "jenjang_dan_rumpun_studi",
+    "status_perguruan_tinggi",
+    "golongan_ukt",
+    "kondisi_tempat_tinggal",
+    "aktivitas_pekerjaan_sampingan"
+  ],
+  "label_map": {
+    "Minimal": 0,
+    "Ringan": 1,
+    "Sedang": 2,
+    "Berat / Kritis": 3
+  },
+  "conditional_features": [
+    "skor_tekanan_finansial",
+    "skor_kecemasan_akademik",
+    "skor_tekanan_masa_depan_karir",
+    "skor_kesepian_dan_isolasi_sosial",
+    "frekuensi_keluhan_somatik_mingguan"
+  ],
+  "feature_schema": [
+    {
+      "feature": "semester_studi",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 13,
+      "observed_min": 1.0,
+      "observed_max": 13.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "indeks_prestasi_kumulatif_ipk",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 195,
+      "observed_min": 1.8,
+      "observed_max": 4.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "beban_sks_semester_ini",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 14,
+      "observed_min": 6.0,
+      "observed_max": 24.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "durasi_layar_harian_jam",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 127,
+      "observed_min": 3.0,
+      "observed_max": 16.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "durasi_tidur_harian_jam",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 70,
+      "observed_min": 2.5,
+      "observed_max": 9.5,
+      "observed_categories": []
+    },
+    {
+      "feature": "pengeluaran_bulanan_total_idr",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 135,
+      "observed_min": 800000.0,
+      "observed_max": 7500000.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "skor_tekanan_finansial",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": 1.0,
+      "observed_max": 5.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "skor_kecemasan_akademik",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": 1.0,
+      "observed_max": 5.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "skor_tekanan_masa_depan_karir",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": 1.0,
+      "observed_max": 5.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "skor_kesepian_dan_isolasi_sosial",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": 1.0,
+      "observed_max": 5.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "frekuensi_keluhan_somatik_mingguan",
+      "type": "numeric",
+      "missing": 0,
+      "unique": 8,
+      "observed_min": 0.0,
+      "observed_max": 7.0,
+      "observed_categories": []
+    },
+    {
+      "feature": "jenjang_dan_rumpun_studi",
+      "type": "categorical",
+      "missing": 0,
+      "unique": 9,
+      "observed_min": null,
+      "observed_max": null,
+      "observed_categories": [
+        "Ekonomi & Bisnis",
+        "Hukum",
+        "Ilmu Komputer & IT",
+        "Ilmu Sosial & Politik",
+        "Kedokteran & Kesehatan",
+        "MIPA & Sains Murni",
+        "Pendidikan & Keguruan",
+        "Sastra & Seni Desain",
+        "Teknik & Rekayasa"
+      ]
+    },
+    {
+      "feature": "status_perguruan_tinggi",
+      "type": "categorical",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": null,
+      "observed_max": null,
+      "observed_categories": [
+        "PTN BLU / Satker",
+        "PTN Badan Hukum (PTN-BH)",
+        "PTS Akreditasi Unggul",
+        "Perguruan Tinggi Keagamaan",
+        "Politeknik Negeri / Vokasi"
+      ]
+    },
+    {
+      "feature": "golongan_ukt",
+      "type": "categorical",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": null,
+      "observed_max": null,
+      "observed_categories": [
+        "Penerima Beasiswa KIP-Kuliah / Penuh",
+        "UKT Golongan 1-2 (Rp 500rb - 1jt)",
+        "UKT Golongan 3-4 (Rp 2jt - 4jt)",
+        "UKT Golongan 5-6 (Rp 5jt - 8jt)",
+        "UKT Golongan 7-8 (> Rp 9jt)"
+      ]
+    },
+    {
+      "feature": "kondisi_tempat_tinggal",
+      "type": "categorical",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": null,
+      "observed_max": null,
+      "observed_categories": [
+        "Asrama Mahasiswa",
+        "Kontrakan Bersama Teman",
+        "Kost Sendiri",
+        "Rumah Saudara/Kerabat",
+        "Tinggal Bersama Orang Tua"
+      ]
+    },
+    {
+      "feature": "aktivitas_pekerjaan_sampingan",
+      "type": "categorical",
+      "missing": 0,
+      "unique": 5,
+      "observed_min": null,
+      "observed_max": null,
+      "observed_categories": [
+        "Freelance / Desain / Coding",
+        "Kerja Part-Time F&B / Ritel",
+        "Ojek Online / Kurir Logistik",
+        "Tidak Bekerja / Fokus Kuliah",
+        "Usaha Online / Jualan Medsos"
+      ]
+    }
+  ],
+  "encoded_feature_names": [
+    "num__semester_studi",
+    "num__indeks_prestasi_kumulatif_ipk",
+    "num__beban_sks_semester_ini",
+    "num__durasi_layar_harian_jam",
+    "num__durasi_tidur_harian_jam",
+    "num__pengeluaran_bulanan_total_idr",
+    "num__skor_tekanan_finansial",
+    "num__skor_kecemasan_akademik",
+    "num__skor_tekanan_masa_depan_karir",
+    "num__skor_kesepian_dan_isolasi_sosial",
+    "num__frekuensi_keluhan_somatik_mingguan",
+    "cat__jenjang_dan_rumpun_studi_Ekonomi & Bisnis",
+    "cat__jenjang_dan_rumpun_studi_Hukum",
+    "cat__jenjang_dan_rumpun_studi_Ilmu Komputer & IT",
+    "cat__jenjang_dan_rumpun_studi_Ilmu Sosial & Politik",
+    "cat__jenjang_dan_rumpun_studi_Kedokteran & Kesehatan",
+    "cat__jenjang_dan_rumpun_studi_MIPA & Sains Murni",
+    "cat__jenjang_dan_rumpun_studi_Pendidikan & Keguruan",
+    "cat__jenjang_dan_rumpun_studi_Sastra & Seni Desain",
+    "cat__jenjang_dan_rumpun_studi_Teknik & Rekayasa",
+    "cat__status_perguruan_tinggi_PTN BLU / Satker",
+    "cat__status_perguruan_tinggi_PTN Badan Hukum (PTN-BH)",
+    "cat__status_perguruan_tinggi_PTS Akreditasi Unggul",
+    "cat__status_perguruan_tinggi_Perguruan Tinggi Keagamaan",
+    "cat__status_perguruan_tinggi_Politeknik Negeri / Vokasi",
+    "cat__golongan_ukt_Penerima Beasiswa KIP-Kuliah / Penuh",
+    "cat__golongan_ukt_UKT Golongan 1-2 (Rp 500rb - 1jt)",
+    "cat__golongan_ukt_UKT Golongan 3-4 (Rp 2jt - 4jt)",
+    "cat__golongan_ukt_UKT Golongan 5-6 (Rp 5jt - 8jt)",
+    "cat__golongan_ukt_UKT Golongan 7-8 (> Rp 9jt)",
+    "cat__kondisi_tempat_tinggal_Asrama Mahasiswa",
+    "cat__kondisi_tempat_tinggal_Kontrakan Bersama Teman",
+    "cat__kondisi_tempat_tinggal_Kost Sendiri",
+    "cat__kondisi_tempat_tinggal_Rumah Saudara/Kerabat",
+    "cat__kondisi_tempat_tinggal_Tinggal Bersama Orang Tua",
+    "cat__aktivitas_pekerjaan_sampingan_Freelance / Desain / Coding",
+    "cat__aktivitas_pekerjaan_sampingan_Kerja Part-Time F&B / Ritel",
+    "cat__aktivitas_pekerjaan_sampingan_Ojek Online / Kurir Logistik",
+    "cat__aktivitas_pekerjaan_sampingan_Tidak Bekerja / Fokus Kuliah",
+    "cat__aktivitas_pekerjaan_sampingan_Usaha Online / Jualan Medsos"
+  ],
+  "n_encoded_features": 40,
+  "n_context_encoded_features": 35,
+  "sklearn_version": "1.9.1",
+  "notes": "Observed ranges are not final web validation rules or clinical thresholds."
+}

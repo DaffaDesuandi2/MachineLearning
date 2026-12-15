@@ -1,0 +1,7 @@
+test,status,shape
+normal,PASS,"(1, 40)"
+missing_numeric,PASS,"(1, 40)"
+missing_category,PASS,"(1, 40)"
+unknown_category,PASS,"(1, 40)"
+context_11,PASS,"(8000, 35)"
+scaled_for_logistic,PASS,"(8000, 40)"

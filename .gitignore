@@ -37,6 +37,7 @@ Thumbs.db
 .ref/
 ml/data/raw/*.csv
 ml/model_artifacts/*.joblib
+!ml/model_artifacts/mindcare_xgboost_pipeline.joblib
 ml/model_artifacts/_*.csv
 ml/model_artifacts/_*.py
 docs/_generated_features_table.md

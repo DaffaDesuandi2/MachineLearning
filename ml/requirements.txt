@@ -1,13 +1,19 @@
-pandas>=2.2,<3
-numpy
-scipy
-matplotlib
-seaborn
-scikit-learn
-xgboost
-imbalanced-learn
-shap
-joblib
-pytest
-jupyter
-ipykernel
+# Python 3.12.3 (model was built with this; not a pip package).
+
+# Model-critical: pinned to the versions the model was ORIGINALLY built with
+# (ml/model_artifacts/requirements_model.txt; restore_report.json "original_versions").
+pandas==3.0.6
+numpy==2.5.4
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+
+# Auxiliary/tooling: pinned from ml/requirements.lock.txt (no model-build version exists).
+scipy==1.17.1
+matplotlib==3.11.2
+seaborn==0.13.2
+imbalanced-learn==0.14.2
+shap==0.51.0
+pytest==9.2.0
+jupyter==1.1.1
+ipykernel==7.4.0
